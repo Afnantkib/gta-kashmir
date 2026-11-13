@@ -22,6 +22,7 @@ import {
   ARENA_BOUNDS,
   ARENA_SPAWNS,
   ROAD_BOUNDS,
+  PLAYER_RESPAWN_SEC,
 } from './shared/types.ts';
 import { createVehicleMesh, VehicleMeshBundle } from './game/vehicles.ts';
 import { buildSrinagarWorld, WorldObjects } from './game/world.ts';
@@ -387,7 +388,6 @@ export default function App() {
   const touchBrakeRef = useRef(false);
   const toastTimerRef = useRef<number | null>(null);
   const [isMuted, setIsMuted] = useState(false);
-  const [cash, setCash] = useState(1500);
   const [speedKmh, setSpeedKmh] = useState(0);
   const [wantedStars, setWantedStars] = useState(0);
   const [selectedVehicle, setSelectedVehicle] = useState<VehicleCategory>('auto');
@@ -840,16 +840,9 @@ export default function App() {
             rewardXp: m.rewardXp,
           }),
         });
-        const data = await res.json();
-        if (data.success && typeof data.newCash === 'number') {
-          setCash(data.newCash);
-          showToast(`🎉 Mission Completed: ${m.title}! +₹${m.rewardCash.toLocaleString('en-IN')}`);
-        } else {
-          setCash(prev => prev + m.rewardCash);
-          showToast(`🎉 Mission Completed: ${m.title}! +₹${m.rewardCash.toLocaleString('en-IN')}`);
-        }
+        await res.json();
+        showToast(`🎉 Mission Completed: ${m.title}! +₹${m.rewardCash.toLocaleString('en-IN')}`);
       } catch {
-        setCash(prev => prev + m.rewardCash);
         showToast(`🎉 Mission Completed: ${m.title}! +₹${m.rewardCash.toLocaleString('en-IN')}`);
       }
 
@@ -1263,9 +1256,6 @@ export default function App() {
       try {
         const msg = JSON.parse(event.data);
         if (msg.type === 'WELCOME') {
-          if (msg.profile) {
-            setCash(msg.profile.cash);
-          }
           setUnlockedVehicles(['auto', 'taxi', 'police', 'bike']);
           if (Array.isArray(msg.chat)) {
             setChatMessages(msg.chat);
@@ -1601,7 +1591,7 @@ export default function App() {
 
           if (msg.victimId === playerIdRef.current) {
             setIsAlive(false);
-            setRespawnAt(Date.now() + 30000);
+            setRespawnAt(Date.now() + PLAYER_RESPAWN_SEC * 1000);
             lastKillerIdRef.current = msg.attackerId || null;
             spectateIdRef.current = msg.attackerId || null;
             setSpectateName(msg.attackerName || 'killer');
@@ -1656,6 +1646,7 @@ export default function App() {
           setMissileWarning(true);
           setTimeout(() => setMissileWarning(false), 3200);
         } else if (msg.type === 'MATCH_FINISHED') {
+          if (msg.matchState) setMatchState(msg.matchState);
           setIsMatchResultsOpen(true);
           if (msg.matchState?.winnerId === playerIdRef.current) {
             playRewardChime();
@@ -1929,6 +1920,10 @@ export default function App() {
               fire: false,
               vehicleType: loc.vehicle,
               clientTime: Date.now(),
+              x: loc.x,
+              z: loc.z,
+              heading: loc.heading,
+              speed: loc.speed,
             };
             ws.send(JSON.stringify({ type: 'INPUT', input: pkt }));
           }
@@ -1952,6 +1947,10 @@ export default function App() {
                   fire: false,
                   vehicleType: loc.vehicle,
                   clientTime: Date.now(),
+                  x: loc.x,
+                  z: loc.z,
+                  heading: loc.heading,
+                  speed: loc.speed,
                 },
               })
             );
@@ -1964,7 +1963,8 @@ export default function App() {
         const bundle = remoteVehicleBundlesRef.current.get(rId);
         if (bundle) {
           const drift = Math.hypot(target.x - bundle.root.position.x, target.z - bundle.root.position.z);
-          if (drift > 16 || !Number.isFinite(bundle.root.position.x)) {
+          const snapDist = target.isNpc ? 16 : 3.5;
+          if (drift > snapDist || !Number.isFinite(bundle.root.position.x)) {
             bundle.root.position.set(target.x, 0.04, target.z);
             bundle.root.rotation.y = target.heading;
           } else {
@@ -2567,9 +2567,6 @@ export default function App() {
           {isMobile && (
             <div className="absolute top-2 left-2 right-2 z-30 flex items-start justify-between pointer-events-none">
               <div className="text-left">
-                <div className="text-xl font-extrabold text-amber-400 font-['Outfit'] tabular-nums drop-shadow-md">
-                  ₹{cash.toLocaleString('en-IN')}
-                </div>
                 <div className="text-[11px] font-bold font-mono text-rose-300 drop-shadow">
                   HP {playerHealth} · VEH {playerVehicleHealth}
                 </div>
@@ -2619,9 +2616,6 @@ export default function App() {
           {/* Top-Left: Player Stats & Wallet */}
           <div className={`${isMobile ? 'hidden' : ''} absolute top-4 left-4 z-20 flex flex-col gap-1 pointer-events-none`}>
             <div className="flex items-center gap-3">
-              <div className="text-3xl font-extrabold text-amber-400 drop-shadow-md font-['Outfit'] tabular-nums">
-                ₹{cash.toLocaleString('en-IN')}
-              </div>
               {wantedStars > 0 && (
                 <div className="flex items-center gap-1 bg-red-950/80 px-2 py-1 rounded border border-red-500/50">
                   <ShieldAlert className="w-4 h-4 text-red-500 animate-pulse" />
@@ -3292,8 +3286,8 @@ export default function App() {
             <h2 className="text-4xl font-black text-amber-300 font-['Outfit'] tracking-tight">
               {matchState.sharedVictory ? 'SHARED VICTORY!' : 'WE HAVE A WINNER!'}
             </h2>
-            <div className="text-2xl font-black text-white font-['Outfit']">
-              {matchState.winnerName || 'No Contest'}
+            <div className="text-5xl font-black text-white font-['Outfit'] tracking-wide break-words">
+              {matchState.winnerName || matchState.leaderboard?.find(row => row.rank === 1)?.name || 'No Contest'}
             </div>
             <div className="text-sm text-amber-200">
               Next round starts automatically — stay in the room to play.

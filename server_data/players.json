@@ -737,5 +737,480 @@
     },
     "createdAt": "2026-11-13T12:04:48.348Z",
     "lastActiveAt": "2026-11-13T12:04:48.348Z"
+  },
+  "p_1794570713902_licebp": {
+    "id": "p_1794570713902_licebp",
+    "name": "Driver_9468",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T12:15:51.641Z",
+    "lastActiveAt": "2026-11-13T12:15:51.641Z"
+  },
+  "p_1794572199222_0ix88z": {
+    "id": "p_1794572199222_0ix88z",
+    "name": "Driver_6636",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T12:16:45.418Z",
+    "lastActiveAt": "2026-11-13T12:16:45.418Z"
+  },
+  "p_1794572205071_no90zs": {
+    "id": "p_1794572205071_no90zs",
+    "name": "Driver_9693",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "taxi",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T12:17:13.889Z",
+    "lastActiveAt": "2026-11-13T12:19:12.171Z"
+  },
+  "p_1794572410753_n77jwh": {
+    "id": "p_1794572410753_n77jwh",
+    "name": "Driver_8168",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "police",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T12:20:18.683Z",
+    "lastActiveAt": "2026-11-13T12:20:24.587Z"
+  },
+  "p_1794572418399_05ff5s": {
+    "id": "p_1794572418399_05ff5s",
+    "name": "Driver_8836",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T12:20:48.996Z",
+    "lastActiveAt": "2026-11-13T12:20:48.996Z"
+  },
+  "p_1794573475466_cit774": {
+    "id": "p_1794573475466_cit774",
+    "name": "Driver_3814",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T12:37:57.534Z",
+    "lastActiveAt": "2026-11-13T12:39:43.137Z"
+  },
+  "p_1794573477178_z33q8j": {
+    "id": "p_1794573477178_z33q8j",
+    "name": "Driver_1258",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "bike",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T12:39:58.943Z",
+    "lastActiveAt": "2026-11-13T12:46:54.348Z"
+  },
+  "p_ramtest_1794573899718": {
+    "id": "p_ramtest_1794573899718",
+    "name": "RamTest",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T12:44:59.725Z",
+    "lastActiveAt": "2026-11-13T12:44:59.725Z"
+  },
+  "p_1794574039591_5ub4zv": {
+    "id": "p_1794574039591_5ub4zv",
+    "name": "Driver_8134",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T12:47:29.712Z",
+    "lastActiveAt": "2026-11-13T12:47:29.712Z"
+  },
+  "p_1794574073897_sfwwmk": {
+    "id": "p_1794574073897_sfwwmk",
+    "name": "Driver_9194",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T12:47:56.153Z",
+    "lastActiveAt": "2026-11-13T12:47:56.153Z"
+  },
+  "p_1794574075914_bbvrf7": {
+    "id": "p_1794574075914_bbvrf7",
+    "name": "Driver_4568",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T12:49:04.498Z",
+    "lastActiveAt": "2026-11-13T12:49:04.498Z"
+  },
+  "p_1794575113184_f3vlqd": {
+    "id": "p_1794575113184_f3vlqd",
+    "name": "Driver_3399",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T13:05:54.850Z",
+    "lastActiveAt": "2026-11-13T13:05:54.850Z"
+  },
+  "p_1794575189875_7rmshk": {
+    "id": "p_1794575189875_7rmshk",
+    "name": "Driver_9338",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T13:06:32.983Z",
+    "lastActiveAt": "2026-11-13T13:06:32.983Z"
+  },
+  "p_1794575192630_dezox4": {
+    "id": "p_1794575192630_dezox4",
+    "name": "Driver_4529",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T13:13:27.646Z",
+    "lastActiveAt": "2026-11-13T13:13:27.646Z"
+  },
+  "pose_Watcher_1794584681038": {
+    "id": "pose_Watcher_1794584681038",
+    "name": "Watcher",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T15:44:41.044Z",
+    "lastActiveAt": "2026-11-13T15:44:41.044Z"
+  },
+  "pose_Driver_1794584681047": {
+    "id": "pose_Driver_1794584681047",
+    "name": "Driver",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T15:44:41.049Z",
+    "lastActiveAt": "2026-11-13T15:44:41.049Z"
+  },
+  "dmg_Shooter_1794585206151": {
+    "id": "dmg_Shooter_1794585206151",
+    "name": "Shooter",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T15:53:26.159Z",
+    "lastActiveAt": "2026-11-13T15:53:26.159Z"
+  },
+  "dmg_Victim_1794585206162": {
+    "id": "dmg_Victim_1794585206162",
+    "name": "Victim",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T15:53:26.163Z",
+    "lastActiveAt": "2026-11-13T15:53:26.163Z"
+  },
+  "p_1794586435364_wikbry": {
+    "id": "p_1794586435364_wikbry",
+    "name": "Driver_3405",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-13T16:14:20.141Z",
+    "lastActiveAt": "2026-11-13T16:14:20.142Z"
   }
 }

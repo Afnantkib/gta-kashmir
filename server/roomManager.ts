@@ -62,6 +62,8 @@ interface ConnectedClient {
   waitingForRound: boolean;
   wantsFire: boolean;
   poseHistory: { t: number; x: number; z: number }[];
+  lastPoseAt?: number;
+  lastPoseClientTime?: number;
 }
 
 export class RoomManager {
@@ -474,6 +476,7 @@ export class RoomManager {
                 lockTargetId: typeof msg.lockTargetId === 'string' ? msg.lockTargetId : undefined,
                 weapon: typeof msg.weapon === 'string' ? msg.weapon : undefined,
               };
+              this.acceptClientPose(client, shot);
               this.tryFireWeapon(client, shot);
               break;
             }
@@ -720,7 +723,7 @@ export class RoomManager {
   }
 
   private kdRatio(kills: number, deaths: number) {
-    if (kills > 0 && deaths === 0) return Number.POSITIVE_INFINITY;
+    if (kills > 0 && deaths === 0) return 999;
     if (kills === 0 && deaths === 0) return 0;
     return kills / Math.max(1, deaths);
   }
@@ -732,38 +735,31 @@ export class RoomManager {
   }
 
   private buildLeaderboard(humansOnly: boolean): MatchLeaderboardEntry[] {
+    const phase = this.matchState.state;
+    const showingResults = phase === 'finished' || phase === 'celebration';
     const rows: MatchLeaderboardEntry[] = [];
     for (const c of this.clients.values()) {
-      if (!c.inMatch && this.matchState.state !== 'waiting') {
-        if (!c.inRoom) continue;
-      }
-      if (humansOnly || true) {
-        if (c.inMatch || this.matchState.state === 'waiting' || this.matchState.state === 'countdown' || this.matchState.state === 'intermission') {
-          if (!c.inRoom && !c.inMatch) continue;
-          rows.push({
-            playerId: c.playerId,
-            name: c.name,
-            kills: c.combat.kills,
-            deaths: c.combat.deaths,
-            kdRatio: this.kdRatio(c.combat.kills, c.combat.deaths),
-            kdDisplay: this.kdDisplay(c.combat.kills, c.combat.deaths),
-            damageDealt: c.combat.damageDealt,
-            rank: 0,
-            isNpc: false,
-            isAlive: c.combat.isAlive,
-          });
-        }
-      }
+      const played = c.inMatch || (showingResults && c.inRoom) || phase === 'waiting' || phase === 'countdown' || phase === 'intermission';
+      if (!played || (!c.inRoom && !c.inMatch)) continue;
+      if (humansOnly && c.state.isNpc) continue;
+      rows.push({
+        playerId: c.playerId,
+        name: c.name || 'Driver',
+        kills: c.combat.kills,
+        deaths: c.combat.deaths,
+        kdRatio: this.kdRatio(c.combat.kills, c.combat.deaths),
+        kdDisplay: this.kdDisplay(c.combat.kills, c.combat.deaths),
+        damageDealt: c.combat.damageDealt,
+        rank: 0,
+        isNpc: false,
+        isAlive: c.combat.isAlive,
+      });
     }
     rows.sort((a, b) => {
-      const aInf = a.kdRatio === Number.POSITIVE_INFINITY;
-      const bInf = b.kdRatio === Number.POSITIVE_INFINITY;
-      if (aInf && !bInf) return -1;
-      if (bInf && !aInf) return 1;
-      if (b.kdRatio !== a.kdRatio) return b.kdRatio - a.kdRatio;
       if (b.kills !== a.kills) return b.kills - a.kills;
-      if (a.deaths !== b.deaths) return a.deaths - b.deaths;
       if (b.damageDealt !== a.damageDealt) return b.damageDealt - a.damageDealt;
+      if (a.deaths !== b.deaths) return a.deaths - b.deaths;
+      if (b.kdRatio !== a.kdRatio) return b.kdRatio - a.kdRatio;
       return a.name.localeCompare(b.name);
     });
     rows.forEach((r, i) => {
@@ -819,6 +815,27 @@ export class RoomManager {
       }
     }
     return history[history.length - 1];
+  }
+
+  /** Aim at the pose that is actually on screen, and also the recent rewind. */
+  private closestAimPoint(
+    client: ConnectedClient,
+    x: number,
+    z: number,
+    fx: number,
+    fz: number,
+    when: number
+  ) {
+    const current = { x: client.state.x, z: client.state.z };
+    const rewound = this.poseAt(client.poseHistory, when, current.x, current.z);
+    const score = (p: { x: number; z: number }) => {
+      const dx = p.x - x;
+      const dz = p.z - z;
+      const along = dx * fx + dz * fz;
+      const perp = Math.abs(dx * fz - dz * fx);
+      return along >= -2.4 ? along + perp * 2 : 10000 + perp;
+    };
+    return score(current) <= score(rewound) ? current : rewound;
   }
 
   private tryFireWeapon(
@@ -922,7 +939,7 @@ export class RoomManager {
     client.combat.ammo = 0;
     client.combat.inventory = {};
     client.combat.isAlive = true;
-    client.combat.invulnerableUntil = Date.now() + 3500;
+    client.combat.invulnerableUntil = Date.now() + 1000;
     client.combat.respawnAt = 0;
     client.combat.empUntil = 0;
     client.combat.oilUntil = 0;
@@ -1038,26 +1055,19 @@ export class RoomManager {
   private finishMatch() {
     this.matchState.state = 'finished';
     this.projectiles.clear();
-    const board = this.buildLeaderboard(true).filter(r => !r.isNpc && this.clients.get(r.playerId)?.inMatch);
+    const board = this.buildLeaderboard(true);
     this.matchState.leaderboard = board;
 
-    let winners = board.filter(r => r.rank === 1);
-    if (board.length >= 2) {
-      const top = board[0];
-      winners = board.filter(r =>
-        r.kdRatio === top.kdRatio &&
-        r.kills === top.kills &&
-        r.deaths === top.deaths &&
-        r.damageDealt === top.damageDealt
-      );
-    }
+    const top = board[0];
+    const winners = top
+      ? board.filter(r => r.kills === top.kills && r.damageDealt === top.damageDealt && r.deaths === top.deaths)
+      : [];
+    const winnerName = winners.length ? winners.map(w => w.name).filter(Boolean).join(' & ') : '';
 
     this.matchState.sharedVictory = winners.length > 1;
     this.matchState.winnerId = winners[0]?.playerId;
-    this.matchState.winnerName = winners.length
-      ? winners.map(w => w.name).join(' & ')
-      : 'No Contest';
-    this.matchState.announcement = winners.length ? 'WE HAVE A WINNER!' : 'MATCH FINISHED';
+    this.matchState.winnerName = winnerName || 'No Contest';
+    this.matchState.announcement = winnerName ? `WINNER: ${winnerName}` : 'MATCH FINISHED';
 
     this.grantMatchRewards(board);
     this.broadcast({
@@ -1266,6 +1276,8 @@ export class RoomManager {
     if (kind === 'road') return true;
     const attacker = this.clients.get(attackerId);
     if (!attacker) return false;
+    // Other drivers can be shot whenever you can see them. Arena bots still wait for a live round.
+    if (kind === 'player') return true;
     if (attacker.mode !== 'battle_arena') return true;
     return attacker.inMatch && this.matchState.state === 'active';
   }
@@ -1287,7 +1299,7 @@ export class RoomManager {
     const when = rewindAt || Date.now() - 90;
     for (const c of this.clients.values()) {
       if (c.playerId === attackerId || !c.combat.isAlive) continue;
-      const pose = this.poseAt(c.poseHistory, when, c.state.x, c.state.z);
+      const pose = this.closestAimPoint(c, x, z, fx, fz, when);
       const dx = pose.x - x;
       const dz = pose.z - z;
       const dist = Math.sqrt(dx * dx + dz * dz);
@@ -1485,13 +1497,13 @@ export class RoomManager {
 
     for (const c of this.clients.values()) {
       if (c.playerId === attackerId || !c.combat.isAlive) continue;
-      const pose = this.poseAt(c.poseHistory, when, c.state.x, c.state.z);
+      const pose = this.closestAimPoint(c, x, z, fx, fz, when);
       const dx = pose.x - x;
       const dz = pose.z - z;
       const along = dx * fx + dz * fz;
-      if (along < -1.8 || along > range) continue;
+      if (along < -2.4 || along > range) continue;
       const perp = Math.abs(dx * fz - dz * fx);
-      if (perp > radius) continue;
+      if (perp > radius + 1.6) continue;
       if (along < bestDist) {
         bestDist = along;
         hitPlayer = c;
@@ -1863,7 +1875,7 @@ export class RoomManager {
   private applyEmpEffect(attackerId: string, x: number, z: number, radius: number) {
     const now = Date.now();
     for (const c of this.clients.values()) {
-      if (c.playerId === attackerId || !c.inMatch || !c.combat.isAlive) continue;
+      if (c.playerId === attackerId || !c.combat.isAlive) continue;
       const dx = c.state.x - x;
       const dz = c.state.z - z;
       if (dx * dx + dz * dz <= radius * radius) {
@@ -1956,6 +1968,47 @@ export class RoomManager {
     }
   }
 
+  /** Keep the replicated car on the driver's real position. Shots already use that pose. */
+  private acceptClientPose(
+    client: ConnectedClient,
+    pose: { x?: number; z?: number; heading?: number; speed?: number; steer?: number; clientTime?: number }
+  ) {
+    const x = Number(pose.x);
+    const z = Number(pose.z);
+    if (!Number.isFinite(x) || !Number.isFinite(z)) return;
+    if (Math.abs(x) > 200 || Math.abs(z) > 520) return;
+
+    const clientTime = Number(pose.clientTime) || Date.now();
+    if (client.lastPoseClientTime && clientTime + 40 < client.lastPoseClientTime) return;
+
+    const now = Date.now();
+    const cfg = VEHICLE_CONFIGS[client.vehicle] || VEHICLE_CONFIGS.auto;
+    const elapsed = client.lastPoseAt
+      ? Math.min(0.5, Math.max(0.02, (now - client.lastPoseAt) / 1000))
+      : 0;
+    const dist = Math.hypot(x - client.state.x, z - client.state.z);
+    const maxStep = elapsed === 0 ? Infinity : (cfg.maxSpeed + 28) * elapsed + 12;
+    if (dist <= maxStep) {
+      client.state.x = x;
+      client.state.z = z;
+    } else {
+      const scale = maxStep / dist;
+      client.state.x += (x - client.state.x) * scale;
+      client.state.z += (z - client.state.z) * scale;
+    }
+    if (Number.isFinite(Number(pose.heading))) client.state.heading = Number(pose.heading);
+    if (Number.isFinite(Number(pose.speed))) {
+      const sp = Number(pose.speed);
+      client.state.speed = Math.max(-(cfg.reverseSpeed + 4), Math.min(cfg.maxSpeed + 22, sp));
+    }
+    if (Number.isFinite(Number(pose.steer))) {
+      client.state.steerAngle = Math.max(-1, Math.min(1, Number(pose.steer))) * 0.45;
+    }
+    client.lastPoseAt = now;
+    client.lastPoseClientTime = clientTime;
+    this.recordPose(client);
+  }
+
   private simulationTick(dt: number) {
     const now = Date.now();
 
@@ -1978,6 +2031,11 @@ export class RoomManager {
         const inp = client.inputQueue.shift()!;
         if (inp.seq <= lastProcessedSeq) continue;
         lastProcessedSeq = inp.seq;
+
+        if (Number.isFinite(inp.x) && Number.isFinite(inp.z)) {
+          this.acceptClientPose(client, inp);
+          continue;
+        }
 
         if (!client.combat.isAlive) {
           client.state.speed *= 0.9;
@@ -2376,7 +2434,6 @@ export class RoomManager {
       let hit = false;
       for (const c of this.clients.values()) {
         if (c.playerId === p.ownerId || !c.combat.isAlive) continue;
-        if (c.mode === 'battle_arena' && !c.inMatch) continue;
         const dx = c.state.x - p.x;
         const dz = c.state.z - p.z;
         if (dx * dx + dz * dz < 3.4 * 3.4) {
@@ -2460,7 +2517,7 @@ export class RoomManager {
 
     // Splash damage to nearby clients
     for (const c of this.clients.values()) {
-      if (c.playerId === p.ownerId || !c.inMatch || !c.combat.isAlive) continue;
+      if (c.playerId === p.ownerId || !c.combat.isAlive) continue;
       const dx = c.state.x - x;
       const dz = c.state.z - z;
       const d2 = dx * dx + dz * dz;
@@ -2496,21 +2553,13 @@ export class RoomManager {
     ram = false
   ) {
     const now = Date.now();
-    if (!ram && victim.mode === 'battle_arena') {
-      if (this.matchState.state !== 'active') return;
-      if (!victim.inMatch) return;
-    }
     if (now < victim.combat.invulnerableUntil) return; // Spawn protection
 
     let dmgRemaining = amount;
     if (victim.combat.shield > 0) {
-      if (victim.combat.shield >= dmgRemaining) {
-        victim.combat.shield -= dmgRemaining;
-        dmgRemaining = 0;
-      } else {
-        dmgRemaining -= victim.combat.shield;
-        victim.combat.shield = 0;
-      }
+      const absorbed = Math.min(victim.combat.shield, Math.round(dmgRemaining * 0.45));
+      victim.combat.shield = Math.max(0, victim.combat.shield - absorbed);
+      dmgRemaining -= absorbed;
     }
 
     victim.combat.health = Math.max(0, victim.combat.health - dmgRemaining);

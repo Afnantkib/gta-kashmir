@@ -100,7 +100,7 @@ export const ROAD_BOUNDS = {
 };
 
 export const PICKUP_RESPAWN_SEC = 60;
-export const PLAYER_RESPAWN_SEC = 30;
+export const PLAYER_RESPAWN_SEC = 5;
 export const MATCH_DURATION_SEC = 600;
 export const MATCH_COUNTDOWN_SEC = 10;
 export const MATCH_CELEBRATION_SEC = 12;
@@ -115,6 +115,11 @@ export interface PlayerInputPacket {
   fire?: boolean;
   vehicleType: VehicleCategory;
   clientTime: number;
+  /** Where the driver actually is. Remote cars render from this, not a second simulation. */
+  x?: number;
+  z?: number;
+  heading?: number;
+  speed?: number;
 }
 
 export interface PlayerServerState {
