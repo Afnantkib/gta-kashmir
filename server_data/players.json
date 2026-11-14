@@ -1265,34 +1265,9 @@
   },
   "p_1794637135533_9l0kal": {
     "id": "p_1794637135533_9l0kal",
-    "name": "Driver_8643",
-    "cash": 3900,
-    "xp": 330,
-    "level": 1,
-    "selectedVehicle": "auto",
-    "unlockedVehicles": [
-      "auto",
-      "taxi",
-      "police",
-      "bike"
-    ],
-    "completedMissions": [],
-    "bestRaceTimes": {},
-    "battleStats": {
-      "wins": 0,
-      "matchesPlayed": 1,
-      "kills": 0,
-      "damageDealt": 0,
-      "weaponUsage": {}
-    },
-    "createdAt": "2026-11-14T06:19:01.613Z",
-    "lastActiveAt": "2026-11-14T06:33:51.432Z"
-  },
-  "p_1794637030875_ckp779": {
-    "id": "p_1794637030875_ckp779",
-    "name": "Driver_6027",
-    "cash": 6900,
-    "xp": 680,
+    "name": "Driver_6871",
+    "cash": 6300,
+    "xp": 660,
     "level": 2,
     "selectedVehicle": "auto",
     "unlockedVehicles": [
@@ -1304,13 +1279,38 @@
     "completedMissions": [],
     "bestRaceTimes": {},
     "battleStats": {
-      "wins": 1,
-      "matchesPlayed": 1,
+      "wins": 0,
+      "matchesPlayed": 2,
       "kills": 0,
-      "damageDealt": 52,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-14T06:19:01.613Z",
+    "lastActiveAt": "2026-11-14T06:39:31.508Z"
+  },
+  "p_1794637030875_ckp779": {
+    "id": "p_1794637030875_ckp779",
+    "name": "Driver_4656",
+    "cash": 12300,
+    "xp": 1360,
+    "level": 3,
+    "selectedVehicle": "bike",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 2,
+      "matchesPlayed": 2,
+      "kills": 0,
+      "damageDealt": 106,
       "weaponUsage": {}
     },
     "createdAt": "2026-11-14T06:19:58.904Z",
-    "lastActiveAt": "2026-11-14T06:35:54.447Z"
+    "lastActiveAt": "2026-11-14T06:41:03.863Z"
   }
 }

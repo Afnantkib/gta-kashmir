@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { ROAD_BOUNDS } from '../shared/types.ts';
+import { BILLBOARD_SLOTS } from './billboards.ts';
 
 export interface WorldObjects {
   scene: THREE.Scene;
@@ -1136,13 +1137,15 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
   const OFFSHORE = 20;
   const GAP_BETWEEN = 10;
   const HB_PITCH = BOAT_LEN + GAP_BETWEEN;
+  // A promenade hoarding hides about this much of the boat line from the road.
+  const BOARD_SHADOW_M = 15;
   const HB_CONFIGS = HB_NAMES.map((name, i) => ({
     name,
     z: -400 + i * HB_PITCH,
     len: BOAT_LEN,
     w: BOAT_W,
     gap: OFFSHORE,
-  }));
+  })).filter(cfg => !BILLBOARD_SLOTS.some(slot => Math.abs(slot.z - cfg.z) < BOARD_SHADOW_M));
 
   HB_CONFIGS.forEach(cfg => {
     const g = new THREE.Group();
