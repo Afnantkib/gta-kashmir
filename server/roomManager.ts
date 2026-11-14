@@ -1,4 +1,6 @@
+import { randomBytes } from 'crypto';
 import { WebSocket, WebSocketServer } from 'ws';
+import { claimSocket, releaseSocket, socketIp } from './rateLimit.ts';
 import {
   PlayerInputPacket,
   PlayerServerState,
@@ -47,6 +49,7 @@ const STALE_SESSION_MS = 25000;
 interface ConnectedClient {
   ws: WebSocket;
   playerId: string;
+  sessionToken: string;
   name: string;
   vehicle: VehicleCategory;
   mode: GameMode;
@@ -227,19 +230,43 @@ export class RoomManager {
     }
   }
 
+  public posterForSession(playerId: string, sessionToken: string): { ownerId: string; name: string } | null {
+    if (!playerId || !sessionToken || playerId.length > 64 || sessionToken.length > 80) return null;
+    const client = this.clients.get(playerId);
+    if (!client || client.sessionToken !== sessionToken) return null;
+    return { ownerId: client.playerId, name: client.name };
+  }
+
   public bindServer(wss: WebSocketServer) {
     this.wss = wss;
 
-    wss.on('connection', (ws: WebSocket) => {
+    wss.on('connection', (ws: WebSocket, req) => {
+      const ip = socketIp(req);
+      if (!claimSocket(ip)) {
+        ws.close(1008, 'boulevard is full');
+        return;
+      }
+      ws.on('close', () => releaseSocket(ip));
+
       let clientSessionId: string | null = null;
+      let msgTimes: number[] = [];
 
       ws.on('message', (data: string | Buffer) => {
+        const size = typeof data === 'string' ? data.length : data.length;
+        if (size > 8192) return;
+        const now = Date.now();
+        msgTimes = msgTimes.filter(t => now - t < 1000);
+        if (msgTimes.length > 160) {
+          ws.close(1008, 'slow down');
+          return;
+        }
+        msgTimes.push(now);
         try {
           const msg = JSON.parse(data.toString());
           switch (msg.type) {
             case 'JOIN': {
               const { playerId, name, vehicle, mode, enterRoom } = msg;
-              if (!playerId || typeof playerId !== 'string') return;
+              if (!playerId || typeof playerId !== 'string' || playerId.length > 64) return;
               clientSessionId = playerId;
               const vCategory: VehicleCategory = vehicle || 'auto';
               const selectedMode: GameMode = mode === 'battle_arena' ? 'battle_arena' : 'free_roam';
@@ -289,6 +316,7 @@ export class RoomManager {
               const client: ConnectedClient = {
                 ws,
                 playerId,
+                sessionToken: existing?.sessionToken || randomBytes(18).toString('base64url'),
                 name: profile.name,
                 vehicle: vCategory,
                 mode: selectedMode,
@@ -349,6 +377,7 @@ export class RoomManager {
               ws.send(JSON.stringify({
                 type: 'WELCOME',
                 playerId,
+                sessionToken: client.sessionToken,
                 profile,
                 mode: selectedMode,
                 players: this.getAllEntities(),

@@ -37,6 +37,7 @@ export const AD_LIMITS = {
   offer: 40,
   postedBy: 16,
   maxPlayerAds: 40,
+  maxPerPlayer: 3,
 };
 
 export function adPalette(category: AdCategory): { accent: string; ink: string; chip: string } {
@@ -68,7 +69,7 @@ function clean(value: unknown, max: number): string {
     .slice(0, max);
 }
 
-export function parseAdDraft(input: unknown, fallbackPoster = 'Driver'): { ok: true; draft: AdDraft } | { ok: false; message: string } {
+export function parseAdDraft(input: unknown, posterName: string): { ok: true; draft: AdDraft } | { ok: false; message: string } {
   const body = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
   const category = String(body.category || '') as AdCategory;
   if (!AD_CATEGORIES.some(c => c.id === category)) {
@@ -79,7 +80,7 @@ export function parseAdDraft(input: unknown, fallbackPoster = 'Driver'): { ok: t
   const headline = clean(body.headline, AD_LIMITS.headline);
   const details = clean(body.details, AD_LIMITS.details);
   const offer = clean(body.offer, AD_LIMITS.offer);
-  const postedBy = clean(body.postedBy || fallbackPoster, AD_LIMITS.postedBy) || 'Driver';
+  const postedBy = clean(posterName, AD_LIMITS.postedBy) || 'Driver';
 
   if (brand.length < 2) return { ok: false, message: 'Brand needs at least 2 characters.' };
   if (headline.length < 4) return { ok: false, message: 'Headline needs at least 4 characters.' };

@@ -82,11 +82,15 @@ class StorageEngine {
   }
 
   public getOrCreateProfile(id: string, name?: string): PlayerProfile {
-    let profile = this.profiles.get(id);
+    const safeId = String(id || '').slice(0, 64);
+    const safeName = name
+      ? String(name).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 24)
+      : undefined;
+    let profile = this.profiles.get(safeId);
     if (!profile) {
       profile = {
-        id,
-        name: name || `Driver_${id.slice(0, 4)}`,
+        id: safeId,
+        name: safeName || `Driver_${safeId.slice(0, 4)}`,
         cash: 1500, // starting tourist allowance
         xp: 0,
         level: 1,
@@ -104,7 +108,7 @@ class StorageEngine {
         createdAt: new Date().toISOString(),
         lastActiveAt: new Date().toISOString(),
       };
-      this.profiles.set(id, profile);
+      this.profiles.set(safeId, profile);
       this.saveToDisk();
     } else {
       if (!profile.battleStats) {
@@ -116,8 +120,8 @@ class StorageEngine {
           weaponUsage: {},
         };
       }
-      if (name && profile.name !== name) {
-        profile.name = name;
+      if (safeName && profile.name !== safeName) {
+        profile.name = safeName;
       }
       profile.lastActiveAt = new Date().toISOString();
       this.saveToDisk();

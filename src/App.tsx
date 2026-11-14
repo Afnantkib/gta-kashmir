@@ -415,6 +415,7 @@ export default function App() {
   const [chatInput, setChatInput] = useState('');
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [callsign, setCallsign] = useState(() => `Driver_${Math.floor(1000 + Math.random() * 9000)}`);
+  const [adSession, setAdSession] = useState('');
   const callsignRef = useRef(callsign);
   const [activeMission, setActiveMission] = useState<MissionDefinition | null>(null);
   const [missionStep, setMissionStep] = useState(0);
@@ -1256,6 +1257,7 @@ export default function App() {
       try {
         const msg = JSON.parse(event.data);
         if (msg.type === 'WELCOME') {
+          if (typeof msg.sessionToken === 'string') setAdSession(msg.sessionToken);
           setUnlockedVehicles(['auto', 'taxi', 'police', 'bike']);
           if (Array.isArray(msg.chat)) {
             setChatMessages(msg.chat);
@@ -3332,6 +3334,8 @@ export default function App() {
         open={adsOpen}
         ads={advertisements}
         posterName={callsign}
+        playerId={playerIdRef.current}
+        sessionToken={adSession}
         onClose={() => setAdsOpen(false)}
         onList={setAdvertisements}
       />

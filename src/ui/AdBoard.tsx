@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Megaphone, X } from 'lucide-react';
 import {
   AD_CATEGORIES,
@@ -9,15 +9,35 @@ import {
   categoryLabel,
 } from '../shared/advertisements.ts';
 
+const TOKEN_KEY = 'bta-ad-tokens';
+
+function readTokens(): Record<string, string> {
+  try {
+    const raw = sessionStorage.getItem(TOKEN_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function rememberToken(id: string, token: string) {
+  const tokens = readTokens();
+  tokens[id] = token;
+  sessionStorage.setItem(TOKEN_KEY, JSON.stringify(tokens));
+}
+
 interface AdBoardProps {
   open: boolean;
   ads: Advertisement[];
   posterName: string;
+  playerId: string;
+  sessionToken: string;
   onClose: () => void;
   onList: (ads: Advertisement[]) => void;
 }
 
-export default function AdBoard({ open, ads, posterName, onClose, onList }: AdBoardProps) {
+export default function AdBoard({ open, ads, posterName, playerId, sessionToken, onClose, onList }: AdBoardProps) {
   const [filter, setFilter] = useState<AdCategory | 'all'>('all');
   const [brand, setBrand] = useState('');
   const [headline, setHeadline] = useState('');
@@ -26,11 +46,16 @@ export default function AdBoard({ open, ads, posterName, onClose, onList }: AdBo
   const [category, setCategory] = useState<AdCategory>('shop');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [tokens, setTokens] = useState<Record<string, string>>({});
 
   const visible = useMemo(
     () => (filter === 'all' ? ads : ads.filter(ad => ad.category === filter)),
     [ads, filter]
   );
+
+  useEffect(() => {
+    if (open) setTokens(readTokens());
+  }, [open]);
 
   if (!open) return null;
 
@@ -42,12 +67,16 @@ export default function AdBoard({ open, ads, posterName, onClose, onList }: AdBo
       const res = await fetch('/api/advertisements', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ brand, headline, details, offer, category, postedBy: posterName }),
+        body: JSON.stringify({ brand, headline, details, offer, category, playerId, sessionToken }),
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
         setError(data.message || 'Could not post that advertisement.');
         return;
+      }
+      if (data.advertisement?.id && typeof data.manageToken === 'string') {
+        rememberToken(data.advertisement.id, data.manageToken);
+        setTokens(readTokens());
       }
       onList(data.advertisements);
       setBrand('');
@@ -65,7 +94,15 @@ export default function AdBoard({ open, ads, posterName, onClose, onList }: AdBo
   const takeDown = async (id: string) => {
     setError('');
     try {
-      const res = await fetch(`/api/advertisements/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      const token = tokens[id] || readTokens()[id];
+      if (!token) {
+        setError('Only the driver who posted this can take it down.');
+        return;
+      }
+      const res = await fetch(`/api/advertisements/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: { 'x-ad-token': token },
+      });
       const data = await res.json();
       if (!res.ok || !data.success) {
         setError(data.message || 'Could not take that advertisement down.');
@@ -136,7 +173,7 @@ export default function AdBoard({ open, ads, posterName, onClose, onList }: AdBo
                         <h3 className="mt-1 font-['Outfit'] text-base font-black text-white">{ad.brand}</h3>
                         <p className="text-sm font-semibold text-amber-100">{ad.headline}</p>
                       </div>
-                      {!ad.featured && (
+                      {!ad.featured && tokens[ad.id] && (
                         <button
                           type="button"
                           onClick={() => takeDown(ad.id)}
@@ -160,7 +197,9 @@ export default function AdBoard({ open, ads, posterName, onClose, onList }: AdBo
           <form onSubmit={postAd} className="flex flex-col gap-2.5 overflow-y-auto px-4 py-4">
             <div>
               <h3 className="font-['Outfit'] text-sm font-black tracking-wide text-white">POST A LISTING</h3>
-              <p className="text-xs text-slate-400">It goes on the board and on the next hoarding along the lake.</p>
+              <p className="text-xs text-slate-400">
+                It goes on the board and on the next hoarding along the lake. Up to {AD_LIMITS.maxPerPlayer} listings per driver.
+              </p>
             </div>
             <Field label="Brand" value={brand} max={AD_LIMITS.brand} onChange={setBrand} placeholder="Kangir Emporium" />
             <Field label="Headline" value={headline} max={AD_LIMITS.headline} onChange={setHeadline} placeholder="Hottest kangir on the boulevard" />

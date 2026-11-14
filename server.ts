@@ -5,15 +5,20 @@ import path from 'path';
 import { roomManager } from './server/roomManager.ts';
 import { storage } from './server/storage.ts';
 import { createAdvertisement, listAdvertisements, removeAdvertisement } from './server/advertisements.ts';
+import { globalRateLimit, rateLimit } from './server/rateLimit.ts';
 
 const app = express();
 const port = parseInt(process.env.PORT || '3000', 10);
 
-app.use(express.json());
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '16kb' }));
+app.use('/api', globalRateLimit(120, 10_000));
+app.use('/api', rateLimit({ key: 'api', limit: 40, windowMs: 60_000 }));
+app.use('/api', rateLimit({ key: 'api-burst', limit: 15, windowMs: 10_000 }));
 app.use('/assets', express.static(path.resolve(process.cwd(), 'public/assets')));
 
 // API: Get Player Profile
-app.get('/api/player/:id', (req, res) => {
+app.get('/api/player/:id', rateLimit({ key: 'profile', limit: 12, windowMs: 60_000 }), (req, res) => {
   const profile = storage.getOrCreateProfile(req.params.id);
   res.json({ success: true, profile });
 });
@@ -71,17 +76,32 @@ app.get('/api/advertisements', (_req, res) => {
   res.json({ success: true, advertisements: listAdvertisements() });
 });
 
-app.post('/api/advertisements', (req, res) => {
-  const result = createAdvertisement(req.body);
-  if (!result.success) return res.status(400).json(result);
-  res.status(201).json(result);
-});
+app.post(
+  '/api/advertisements',
+  rateLimit({ key: 'ad-post', limit: 4, windowMs: 60_000 }),
+  (req, res) => {
+    const playerId = String(req.body?.playerId || '').slice(0, 64);
+    const sessionToken = String(req.body?.sessionToken || '').slice(0, 80);
+    const poster = roomManager.posterForSession(playerId, sessionToken);
+    if (!poster) {
+      return res.status(401).json({ success: false, message: 'Drive onto the boulevard before posting.' });
+    }
+    const result = createAdvertisement(req.body, poster);
+    if (!result.success) return res.status(400).json(result);
+    res.status(201).json(result);
+  }
+);
 
-app.delete('/api/advertisements/:id', (req, res) => {
-  const result = removeAdvertisement(req.params.id);
-  if (!result.success) return res.status(404).json(result);
-  res.json(result);
-});
+app.delete(
+  '/api/advertisements/:id',
+  rateLimit({ key: 'ad-del', limit: 10, windowMs: 60_000 }),
+  (req, res) => {
+    const token = String(req.get('x-ad-token') || '');
+    const result = removeAdvertisement(req.params.id, token);
+    if (!result.success) return res.status(result.status).json({ success: false, message: result.message });
+    res.json(result);
+  }
+);
 
 // API: Unlock Vehicle
 app.post('/api/vehicles/unlock', (req, res) => {
