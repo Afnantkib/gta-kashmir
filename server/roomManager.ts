@@ -299,7 +299,7 @@ export class RoomManager {
               const waiting = wantsRoom && matchIsLive && !resumeMatch;
 
               const combat = existing?.combat || this.createCombatState({
-                shield: selectedMode === 'battle_arena' ? 25 : 0,
+                shield: 0,
               });
               if (!combat.inventory) combat.inventory = {};
               if (typeof combat.deaths !== 'number') combat.deaths = 0;
@@ -963,7 +963,7 @@ export class RoomManager {
     client.combat.health = 100;
     client.combat.maxHealth = 100;
     client.combat.vehicleHealth = 100;
-    client.combat.shield = 25;
+    client.combat.shield = 0;
     client.combat.weapon = null;
     client.combat.ammo = 0;
     client.combat.inventory = {};
@@ -2584,14 +2584,8 @@ export class RoomManager {
     const now = Date.now();
     if (now < victim.combat.invulnerableUntil) return; // Spawn protection
 
-    let dmgRemaining = amount;
-    if (victim.combat.shield > 0) {
-      const absorbed = Math.min(victim.combat.shield, Math.round(dmgRemaining * 0.45));
-      victim.combat.shield = Math.max(0, victim.combat.shield - absorbed);
-      dmgRemaining -= absorbed;
-    }
-
-    victim.combat.health = Math.max(0, victim.combat.health - dmgRemaining);
+    victim.combat.shield = 0;
+    victim.combat.health = Math.max(0, victim.combat.health - amount);
     const hull = this.hullDamage(wType, amount);
     victim.combat.vehicleHealth = Math.max(0, (victim.combat.vehicleHealth ?? 100) - hull);
     const isElim = victim.combat.health <= 0 || victim.combat.vehicleHealth <= 0;

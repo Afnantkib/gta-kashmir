@@ -1265,7 +1265,7 @@
   },
   "p_1794637135533_9l0kal": {
     "id": "p_1794637135533_9l0kal",
-    "name": "Driver_6871",
+    "name": "Driver_9162",
     "cash": 8700,
     "xp": 990,
     "level": 2,
@@ -1286,11 +1286,11 @@
       "weaponUsage": {}
     },
     "createdAt": "2026-11-14T06:19:01.613Z",
-    "lastActiveAt": "2026-11-14T06:50:57.107Z"
+    "lastActiveAt": "2026-11-14T07:05:39.028Z"
   },
   "p_1794637030875_ckp779": {
     "id": "p_1794637030875_ckp779",
-    "name": "Driver_2908",
+    "name": "afnan",
     "cash": 20950,
     "xp": 2560,
     "level": 6,
@@ -1311,7 +1311,7 @@
       "weaponUsage": {}
     },
     "createdAt": "2026-11-14T06:19:58.904Z",
-    "lastActiveAt": "2026-11-14T06:56:47.220Z"
+    "lastActiveAt": "2026-11-14T07:09:59.105Z"
   },
   "probe_0": {
     "id": "probe_0",
