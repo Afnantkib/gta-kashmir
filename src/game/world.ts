@@ -948,7 +948,7 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
     bannerTex: southPoliceBanner,
   });
 
-  // 6. Dal Lake houseboats — light cedar panelling, moored 5–10m off the shore.
+  // 6. Dal Lake houseboats — light cedar panelling, two rows out in the lake.
   const houseboats: { group: THREE.Group; baseY: number; z: number }[] = [];
   const SHORE_X = 18;
   const woodHull = mat(0xc4956a);
@@ -1006,9 +1006,14 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
     g.lineWidth = 22;
     g.strokeRect(14, 14, 996, 356);
     g.fillStyle = '#3b2414';
-    g.font = '700 72px Georgia, serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
+    let nameSize = 72;
+    g.font = `700 ${nameSize}px Georgia, serif`;
+    while (nameSize > 36 && g.measureText(name).width > 900) {
+      nameSize -= 4;
+      g.font = `700 ${nameSize}px Georgia, serif`;
+    }
     g.fillText(name, 512, 150);
     g.font = '600 32px Arial, sans-serif';
     g.fillStyle = '#5c3317';
@@ -1021,15 +1026,31 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
   const facadeTex = woodFacadeTexture();
   const facadeMat = new THREE.MeshLambertMaterial({ map: facadeTex });
 
-  const HB_CONFIGS = [
-    { name: 'Pride of Kashmir', z: 365, len: 26, w: 7.2, gap: 6 },
-    { name: 'Sukoon', z: 315, len: 24, w: 6.8, gap: 8 },
-    { name: 'Mughal Sheraton', z: 235, len: 25, w: 7.0, gap: 5 },
-    { name: 'Queen of Heaven', z: 180, len: 27, w: 7.4, gap: 10 },
-    { name: 'Golden Lily', z: 60, len: 24, w: 6.8, gap: 7 },
-    { name: 'Fairy Land', z: -85, len: 25, w: 7.0, gap: 9 },
-    { name: 'Lake Victoria', z: -250, len: 26, w: 7.2, gap: 5.5 },
-    { name: 'Meena Mahal', z: -405, len: 24, w: 6.8, gap: 8.5 },
+  const HB_CONFIGS: { name: string; z: number; len: number; w: number; gap: number; shore: boolean }[] = [
+    { name: 'Pride of Kashmir', z: 380, len: 26, w: 7.2, gap: 18, shore: true },
+    { name: 'New Heaven', z: 350, len: 24, w: 6.8, gap: 34, shore: false },
+    { name: 'Sukoon', z: 320, len: 24, w: 6.8, gap: 20, shore: true },
+    { name: 'Gulmarg', z: 290, len: 23, w: 6.6, gap: 36, shore: false },
+    { name: 'Mughal Sheraton', z: 260, len: 25, w: 7.0, gap: 17, shore: true },
+    { name: 'Chenar', z: 230, len: 24, w: 6.8, gap: 33, shore: false },
+    { name: 'Queen of Heaven', z: 200, len: 27, w: 7.4, gap: 21, shore: true },
+    { name: 'Zabarwan', z: 165, len: 23, w: 6.6, gap: 35, shore: false },
+    { name: 'Shalimar', z: 130, len: 25, w: 7.0, gap: 16, shore: true },
+    { name: 'Nishat', z: 100, len: 24, w: 6.8, gap: 36, shore: false },
+    { name: 'Golden Lily', z: 70, len: 24, w: 6.8, gap: 19, shore: true },
+    { name: 'Dal View', z: 35, len: 23, w: 6.6, gap: 33, shore: false },
+    { name: 'Royal Palace', z: 0, len: 26, w: 7.2, gap: 22, shore: true },
+    { name: 'Lotus', z: -35, len: 23, w: 6.6, gap: 35, shore: false },
+    { name: 'Fairy Land', z: -70, len: 25, w: 7.0, gap: 18, shore: true },
+    { name: 'Nigeen', z: -105, len: 24, w: 6.8, gap: 34, shore: false },
+    { name: 'Pari Mahal', z: -140, len: 25, w: 7.0, gap: 20, shore: true },
+    { name: 'Kashmir Crown', z: -175, len: 23, w: 6.6, gap: 36, shore: false },
+    { name: 'Lake Victoria', z: -210, len: 26, w: 7.2, gap: 17, shore: true },
+    { name: 'Ahdoos', z: -245, len: 24, w: 6.8, gap: 33, shore: false },
+    { name: 'Meena Mahal', z: -280, len: 24, w: 6.8, gap: 21, shore: true },
+    { name: 'Hazratbal', z: -315, len: 23, w: 6.6, gap: 35, shore: false },
+    { name: 'Chinar Bagh', z: -350, len: 25, w: 7.0, gap: 16, shore: true },
+    { name: 'Boulevard', z: -380, len: 24, w: 6.8, gap: 34, shore: false },
   ];
 
   HB_CONFIGS.forEach(cfg => {
@@ -1092,14 +1113,14 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
     });
     board.add(back, face);
 
-    const gap = cfg.gap;
-    const pier = new THREE.Mesh(new THREE.BoxGeometry(gap, 0.2, 1.45), woodDeck);
-    pier.position.set(-cfg.w / 2 - gap / 2, 1.05, cfg.len / 2 - 3.2);
+    const pierLen = cfg.shore ? cfg.gap : 4.2;
+    const pier = new THREE.Mesh(new THREE.BoxGeometry(pierLen, 0.2, 1.45), woodDeck);
+    pier.position.set(-cfg.w / 2 - pierLen / 2, 1.05, cfg.len / 2 - 3.2);
     const pierPost = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.1, 0.18), woodTrim);
-    pierPost.position.set(-cfg.w / 2 - gap + 0.3, 0.5, cfg.len / 2 - 3.2);
+    pierPost.position.set(-cfg.w / 2 - pierLen + 0.3, 0.5, cfg.len / 2 - 3.2);
 
     g.add(hull, waterline, keel, cabin, side, windowsFar, roof, eave, bow, bowRail, stern, board, pier, pierPost);
-    const centerX = SHORE_X + gap + cfg.w / 2;
+    const centerX = SHORE_X + cfg.gap + cfg.w / 2;
     g.position.set(centerX, 0.16, cfg.z);
     scene.add(g);
     houseboats.push({ group: g, baseY: 0.16, z: cfg.z });
