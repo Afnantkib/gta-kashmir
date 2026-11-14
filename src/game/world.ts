@@ -948,39 +948,161 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
     bannerTex: southPoliceBanner,
   });
 
-  // 6. Dal Lake Luxury Houseboats & Shikaras
+  // 6. Dal Lake houseboats — light cedar panelling, moored 5–10m off the shore.
   const houseboats: { group: THREE.Group; baseY: number; z: number }[] = [];
+  const SHORE_X = 18;
+  const woodHull = mat(0xc4956a);
+  const woodTrim = mat(0x8d5a32);
+  const woodDeck = mat(0xd7b48a);
+  const woodRoof = mat(0xb08968);
+  const glassMat = new THREE.MeshLambertMaterial({ color: 0x1a4d5c });
+
+  function woodFacadeTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1024;
+    canvas.height = 512;
+    const g = canvas.getContext('2d')!;
+    g.fillStyle = '#d2a679';
+    g.fillRect(0, 0, 1024, 512);
+    for (let x = 0; x < 1024; x += 32) {
+      g.fillStyle = (x / 32) % 2 === 0 ? '#e4c29a' : '#c99562';
+      g.fillRect(x, 0, 30, 512);
+      g.strokeStyle = 'rgba(92, 51, 23, 0.28)';
+      g.strokeRect(x + 0.5, 0.5, 29, 511);
+    }
+    g.fillStyle = '#a87445';
+    g.fillRect(0, 360, 1024, 152);
+    g.fillStyle = '#8d5a32';
+    g.fillRect(0, 0, 1024, 26);
+    g.fillRect(0, 332, 1024, 14);
+    for (let i = 0; i < 7; i++) {
+      const x = 48 + i * 140;
+      g.fillStyle = '#6b3e1f';
+      g.fillRect(x - 8, 58, 100, 168);
+      g.fillStyle = '#163e4c';
+      g.fillRect(x, 70, 84, 122);
+      g.fillStyle = 'rgba(255, 236, 196, 0.35)';
+      g.fillRect(x + 8, 78, 18, 100);
+      g.fillStyle = '#f0d7b0';
+      g.fillRect(x, 192, 84, 22);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  function houseboatBoardTexture(name: string) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1024;
+    canvas.height = 384;
+    const g = canvas.getContext('2d')!;
+    g.fillStyle = '#c99562';
+    g.fillRect(0, 0, 1024, 384);
+    for (let x = 0; x < 1024; x += 28) {
+      g.fillStyle = (x / 28) % 2 === 0 ? '#e6c7a2' : '#c99562';
+      g.fillRect(x, 0, 26, 384);
+    }
+    g.strokeStyle = '#6b3e1f';
+    g.lineWidth = 22;
+    g.strokeRect(14, 14, 996, 356);
+    g.fillStyle = '#3b2414';
+    g.font = '700 72px Georgia, serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText(name, 512, 150);
+    g.font = '600 32px Arial, sans-serif';
+    g.fillStyle = '#5c3317';
+    g.fillText('DAL LAKE  ·  HOUSEBOAT', 512, 250);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  const facadeTex = woodFacadeTexture();
+  const facadeMat = new THREE.MeshLambertMaterial({ map: facadeTex });
+
   const HB_CONFIGS = [
-    { name: 'H.B. Pride of Kashmir', x: 40, z: 365, len: 28, w: 6.2 },
-    { name: 'H.B. Sukoon', x: 72, z: 315, len: 26, w: 5.8 },
-    { name: 'H.B. Mughal Sheraton', x: 38, z: 235, len: 25, w: 5.6 },
-    { name: 'H.B. Queen of Heaven', x: 42, z: 180, len: 29, w: 6.4 },
-    { name: 'H.B. Golden Lily', x: 39, z: 60, len: 25, w: 5.6 },
-    { name: 'H.B. Fairy Land', x: 41, z: -85, len: 26, w: 5.8 },
-    { name: 'H.B. Lake Victoria', x: 40, z: -250, len: 27, w: 6.0 },
-    { name: 'H.B. Meena Mahal', x: 42, z: -405, len: 25, w: 5.6 },
+    { name: 'Pride of Kashmir', z: 365, len: 26, w: 7.2, gap: 6 },
+    { name: 'Sukoon', z: 315, len: 24, w: 6.8, gap: 8 },
+    { name: 'Mughal Sheraton', z: 235, len: 25, w: 7.0, gap: 5 },
+    { name: 'Queen of Heaven', z: 180, len: 27, w: 7.4, gap: 10 },
+    { name: 'Golden Lily', z: 60, len: 24, w: 6.8, gap: 7 },
+    { name: 'Fairy Land', z: -85, len: 25, w: 7.0, gap: 9 },
+    { name: 'Lake Victoria', z: -250, len: 26, w: 7.2, gap: 5.5 },
+    { name: 'Meena Mahal', z: -405, len: 24, w: 6.8, gap: 8.5 },
   ];
 
   HB_CONFIGS.forEach(cfg => {
     const g = new THREE.Group();
-    const woodMat = mat(0x523623);
-    const hull = new THREE.Mesh(new THREE.BoxGeometry(cfg.w, 1.8, cfg.len - 4), woodMat);
-    hull.position.y = 0.9;
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(cfg.w * 0.86, 3.4, cfg.len - 7), woodMat);
-    cabin.position.set(0, 2.9, -1.2);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(cfg.w + 0.8, 0.9, cfg.len - 3.5), mat(0x1e4f35));
-    roof.position.set(0, 4.8, -1.2);
-    g.add(hull, cabin, roof);
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(cfg.w, 1.35, cfg.len), woodHull);
+    hull.position.y = 0.42;
+    const waterline = new THREE.Mesh(new THREE.BoxGeometry(cfg.w + 0.18, 0.22, cfg.len + 0.3), woodTrim);
+    waterline.position.y = 0.18;
+    const keel = new THREE.Mesh(new THREE.BoxGeometry(cfg.w * 0.7, 0.28, cfg.len * 0.9), woodTrim);
+    keel.position.y = -0.08;
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(cfg.w * 0.82, 2.5, cfg.len - 6.5), woodDeck);
+    cabin.position.set(0, 2.55, -0.4);
+    const side = new THREE.Mesh(
+      new THREE.PlaneGeometry(cfg.len - 7, 2.35),
+      facadeMat
+    );
+    side.position.set(-cfg.w * 0.44, 2.55, -0.4);
+    side.rotation.y = -Math.PI / 2;
+    const windowsFar = new THREE.Mesh(
+      new THREE.PlaneGeometry(cfg.len - 8, 0.7),
+      glassMat
+    );
+    windowsFar.position.set(cfg.w * 0.412, 2.7, -0.4);
+    windowsFar.rotation.y = Math.PI / 2;
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(cfg.w + 0.7, 0.42, cfg.len - 2.2), woodRoof);
+    roof.position.set(0, 4.05, -0.3);
+    const eave = new THREE.Mesh(new THREE.BoxGeometry(cfg.w + 1.15, 0.16, cfg.len - 1.2), woodTrim);
+    eave.position.set(0, 4.28, -0.3);
 
-    // Mooring pier
-    const pierL = cfg.x - 17.4;
-    const pier = new THREE.Mesh(new THREE.BoxGeometry(pierL, 0.3, 1.8), mat(0x23140b));
-    pier.position.set(-pierL / 2 - cfg.w / 2, 1.6, cfg.len / 2 - 3.8);
-    g.add(pier);
+    [-cfg.w * 0.42, cfg.w * 0.42].forEach(x => {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.45, cfg.len - 3), woodTrim);
+      rail.position.set(x, 4.62, -0.3);
+      g.add(rail);
+    });
 
-    g.position.set(cfg.x, 0.1, cfg.z);
+    const bow = new THREE.Mesh(new THREE.BoxGeometry(cfg.w * 0.78, 1.15, 2.4), woodDeck);
+    bow.position.set(0, 1.55, cfg.len / 2 - 1.5);
+    const bowRail = new THREE.Mesh(new THREE.BoxGeometry(cfg.w * 0.82, 0.45, 0.1), woodTrim);
+    bowRail.position.set(0, 2.25, cfg.len / 2 - 0.35);
+    const stern = new THREE.Mesh(new THREE.BoxGeometry(cfg.w * 0.7, 0.7, 1.8), woodDeck);
+    stern.position.set(0, 1.25, -cfg.len / 2 + 1.1);
+
+    const board = new THREE.Group();
+    board.name = 'houseboatAdBoard';
+    board.userData.houseboat = cfg.name;
+    board.position.set(-0.2, 6.35, -0.3);
+    const boardW = Math.min(12, cfg.len - 8);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.28, 3.15, boardW + 0.4), woodTrim);
+    const face = new THREE.Mesh(
+      new THREE.PlaneGeometry(boardW, 2.85),
+      new THREE.MeshBasicMaterial({ map: houseboatBoardTexture(cfg.name) })
+    );
+    face.name = 'houseboatAdFace';
+    face.position.set(-0.18, 0, 0);
+    face.rotation.y = -Math.PI / 2;
+    [-boardW / 2 + 0.15, boardW / 2 - 0.15].forEach(z => {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.22, 3.5, 0.22), woodTrim);
+      post.position.set(0.05, -0.15, z);
+      board.add(post);
+    });
+    board.add(back, face);
+
+    const gap = cfg.gap;
+    const pier = new THREE.Mesh(new THREE.BoxGeometry(gap, 0.2, 1.45), woodDeck);
+    pier.position.set(-cfg.w / 2 - gap / 2, 1.05, cfg.len / 2 - 3.2);
+    const pierPost = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.1, 0.18), woodTrim);
+    pierPost.position.set(-cfg.w / 2 - gap + 0.3, 0.5, cfg.len / 2 - 3.2);
+
+    g.add(hull, waterline, keel, cabin, side, windowsFar, roof, eave, bow, bowRail, stern, board, pier, pierPost);
+    const centerX = SHORE_X + gap + cfg.w / 2;
+    g.position.set(centerX, 0.16, cfg.z);
     scene.add(g);
-    houseboats.push({ group: g, baseY: 0.1, z: cfg.z });
+    houseboats.push({ group: g, baseY: 0.16, z: cfg.z });
   });
 
   // Shikaras

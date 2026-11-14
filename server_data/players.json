@@ -1212,5 +1212,105 @@
     },
     "createdAt": "2026-11-13T16:14:20.141Z",
     "lastActiveAt": "2026-11-13T16:14:20.142Z"
+  },
+  "p_1794636985809_kmud88": {
+    "id": "p_1794636985809_kmud88",
+    "name": "Driver_7518",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-14T06:16:39.107Z",
+    "lastActiveAt": "2026-11-14T06:16:39.107Z"
+  },
+  "p_1794637030653_6s4qh6": {
+    "id": "p_1794637030653_6s4qh6",
+    "name": "Driver_3583",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "taxi",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-14T06:17:13.104Z",
+    "lastActiveAt": "2026-11-14T06:19:11.971Z"
+  },
+  "p_1794637135533_9l0kal": {
+    "id": "p_1794637135533_9l0kal",
+    "name": "Driver_1507",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-14T06:19:01.613Z",
+    "lastActiveAt": "2026-11-14T06:19:01.613Z"
+  },
+  "p_1794637030875_ckp779": {
+    "id": "p_1794637030875_ckp779",
+    "name": "afnan",
+    "cash": 1500,
+    "xp": 0,
+    "level": 1,
+    "selectedVehicle": "auto",
+    "unlockedVehicles": [
+      "auto",
+      "taxi",
+      "police",
+      "bike"
+    ],
+    "completedMissions": [],
+    "bestRaceTimes": {},
+    "battleStats": {
+      "wins": 0,
+      "matchesPlayed": 0,
+      "kills": 0,
+      "damageDealt": 0,
+      "weaponUsage": {}
+    },
+    "createdAt": "2026-11-14T06:19:58.904Z",
+    "lastActiveAt": "2026-11-14T06:19:58.904Z"
   }
 }
