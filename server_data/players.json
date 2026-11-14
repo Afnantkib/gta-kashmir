@@ -1265,9 +1265,9 @@
   },
   "p_1794637135533_9l0kal": {
     "id": "p_1794637135533_9l0kal",
-    "name": "Driver_3538",
-    "cash": 1500,
-    "xp": 0,
+    "name": "Driver_8318",
+    "cash": 3900,
+    "xp": 330,
     "level": 1,
     "selectedVehicle": "auto",
     "unlockedVehicles": [
@@ -1280,20 +1280,20 @@
     "bestRaceTimes": {},
     "battleStats": {
       "wins": 0,
-      "matchesPlayed": 0,
+      "matchesPlayed": 1,
       "kills": 0,
       "damageDealt": 0,
       "weaponUsage": {}
     },
     "createdAt": "2026-11-14T06:19:01.613Z",
-    "lastActiveAt": "2026-11-14T06:23:06.546Z"
+    "lastActiveAt": "2026-11-14T06:26:59.123Z"
   },
   "p_1794637030875_ckp779": {
     "id": "p_1794637030875_ckp779",
     "name": "afnan",
-    "cash": 1500,
-    "xp": 0,
-    "level": 1,
+    "cash": 6900,
+    "xp": 680,
+    "level": 2,
     "selectedVehicle": "auto",
     "unlockedVehicles": [
       "auto",
@@ -1304,13 +1304,13 @@
     "completedMissions": [],
     "bestRaceTimes": {},
     "battleStats": {
-      "wins": 0,
-      "matchesPlayed": 0,
+      "wins": 1,
+      "matchesPlayed": 1,
       "kills": 0,
-      "damageDealt": 0,
+      "damageDealt": 52,
       "weaponUsage": {}
     },
     "createdAt": "2026-11-14T06:19:58.904Z",
-    "lastActiveAt": "2026-11-14T06:22:59.630Z"
+    "lastActiveAt": "2026-11-14T06:27:37.279Z"
   }
 }

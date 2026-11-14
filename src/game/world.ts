@@ -948,7 +948,7 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
     bannerTex: southPoliceBanner,
   });
 
-  // 6. Dal Lake houseboats — light cedar panelling, two rows out in the lake.
+  // 6. Dal Lake houseboats — one straight row, parallel to the boulevard.
   const houseboats: { group: THREE.Group; baseY: number; z: number }[] = [];
   const SHORE_X = 18;
   const woodHull = mat(0xc4956a);
@@ -1026,32 +1026,44 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
   const facadeTex = woodFacadeTexture();
   const facadeMat = new THREE.MeshLambertMaterial({ map: facadeTex });
 
-  const HB_CONFIGS: { name: string; z: number; len: number; w: number; gap: number; shore: boolean }[] = [
-    { name: 'Pride of Kashmir', z: 380, len: 26, w: 7.2, gap: 18, shore: true },
-    { name: 'New Heaven', z: 350, len: 24, w: 6.8, gap: 34, shore: false },
-    { name: 'Sukoon', z: 320, len: 24, w: 6.8, gap: 20, shore: true },
-    { name: 'Gulmarg', z: 290, len: 23, w: 6.6, gap: 36, shore: false },
-    { name: 'Mughal Sheraton', z: 260, len: 25, w: 7.0, gap: 17, shore: true },
-    { name: 'Chenar', z: 230, len: 24, w: 6.8, gap: 33, shore: false },
-    { name: 'Queen of Heaven', z: 200, len: 27, w: 7.4, gap: 21, shore: true },
-    { name: 'Zabarwan', z: 165, len: 23, w: 6.6, gap: 35, shore: false },
-    { name: 'Shalimar', z: 130, len: 25, w: 7.0, gap: 16, shore: true },
-    { name: 'Nishat', z: 100, len: 24, w: 6.8, gap: 36, shore: false },
-    { name: 'Golden Lily', z: 70, len: 24, w: 6.8, gap: 19, shore: true },
-    { name: 'Dal View', z: 35, len: 23, w: 6.6, gap: 33, shore: false },
-    { name: 'Royal Palace', z: 0, len: 26, w: 7.2, gap: 22, shore: true },
-    { name: 'Lotus', z: -35, len: 23, w: 6.6, gap: 35, shore: false },
-    { name: 'Fairy Land', z: -70, len: 25, w: 7.0, gap: 18, shore: true },
-    { name: 'Nigeen', z: -105, len: 24, w: 6.8, gap: 34, shore: false },
-    { name: 'Pari Mahal', z: -140, len: 25, w: 7.0, gap: 20, shore: true },
-    { name: 'Kashmir Crown', z: -175, len: 23, w: 6.6, gap: 36, shore: false },
-    { name: 'Lake Victoria', z: -210, len: 26, w: 7.2, gap: 17, shore: true },
-    { name: 'Ahdoos', z: -245, len: 24, w: 6.8, gap: 33, shore: false },
-    { name: 'Meena Mahal', z: -280, len: 24, w: 6.8, gap: 21, shore: true },
-    { name: 'Hazratbal', z: -315, len: 23, w: 6.6, gap: 35, shore: false },
-    { name: 'Chinar Bagh', z: -350, len: 25, w: 7.0, gap: 16, shore: true },
-    { name: 'Boulevard', z: -380, len: 24, w: 6.8, gap: 34, shore: false },
+  const HB_NAMES = [
+    'Chinar Bagh',
+    'Boulevard',
+    'Hazratbal',
+    'Meena Mahal',
+    'Ahdoos',
+    'Lake Victoria',
+    'Kashmir Crown',
+    'Pari Mahal',
+    'Nigeen',
+    'Fairy Land',
+    'Lotus',
+    'Royal Palace',
+    'Dal View',
+    'Golden Lily',
+    'Nishat',
+    'Shalimar',
+    'Zabarwan',
+    'Queen of Heaven',
+    'Chenar',
+    'Mughal Sheraton',
+    'Gulmarg',
+    'Sukoon',
+    'New Heaven',
+    'Pride of Kashmir',
   ];
+  const BOAT_LEN = 24;
+  const BOAT_W = 7;
+  const OFFSHORE = 20;
+  const GAP_BETWEEN = 10;
+  const HB_PITCH = BOAT_LEN + GAP_BETWEEN;
+  const HB_CONFIGS = HB_NAMES.map((name, i) => ({
+    name,
+    z: -400 + i * HB_PITCH,
+    len: BOAT_LEN,
+    w: BOAT_W,
+    gap: OFFSHORE,
+  }));
 
   HB_CONFIGS.forEach(cfg => {
     const g = new THREE.Group();
@@ -1113,7 +1125,7 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
     });
     board.add(back, face);
 
-    const pierLen = cfg.shore ? cfg.gap : 4.2;
+    const pierLen = cfg.gap;
     const pier = new THREE.Mesh(new THREE.BoxGeometry(pierLen, 0.2, 1.45), woodDeck);
     pier.position.set(-cfg.w / 2 - pierLen / 2, 1.05, cfg.len / 2 - 3.2);
     const pierPost = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.1, 0.18), woodTrim);
