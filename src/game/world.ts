@@ -438,11 +438,6 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
   const nishatGroup = new THREE.Group();
   nishatGroup.position.set(0, 0, 9.0); // Exactly centered at the gap between Hotel Pine & Peak (ends at z = -26) and Hotel 22 (starts at z = 44)
 
-  // Load high-resolution authentic facade texture
-  const texLoader = new THREE.TextureLoader();
-  const nishatTex = texLoader.load('/assets/nishat_bagh_facade.jpg');
-  nishatTex.colorSpace = THREE.SRGBColorSpace;
-
   // Materials for Nishat Bagh
   const matSandstone = mat(0xc9ab85); // Warm Kashmiri devri buff sandstone
   const matRedStone = mat(0x944238);  // Mughal imperial red sandstone
@@ -464,30 +459,34 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
   const gatehouse = new THREE.Group();
   gatehouse.position.set(-27.5, 0, 0);
 
-  // Main Sandstone Gateway Block
-  const gateBlock = new THREE.Mesh(new THREE.BoxGeometry(3.6, 13.5, 30), matSandstone);
-  gateBlock.position.set(0, 6.75, 0);
-  gatehouse.add(gateBlock);
-
-  // Central Scalloped Arch Passage Cutaway (allowing views and passage through the gate)
-  const archPassage = new THREE.Mesh(new THREE.BoxGeometry(3.8, 8.5, 7.5), mat(0x1a2129));
-  archPassage.position.set(0, 4.25, 0);
-  gatehouse.add(archPassage);
-
-  // Flanking Side Arches
-  const sideArchL = new THREE.Mesh(new THREE.BoxGeometry(3.7, 6.5, 4.5), mat(0x283138));
-  sideArchL.position.set(0, 3.25, -9);
-  const sideArchR = new THREE.Mesh(new THREE.BoxGeometry(3.7, 6.5, 4.5), mat(0x283138));
-  sideArchR.position.set(0, 3.25, 9);
-  gatehouse.add(sideArchL, sideArchR);
-
-  // Authentic Nishat Bagh Facade Graphic Banner mapped onto the gatehouse front
-  const facadePlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(28, 13.2).rotateY(PI / 2),
-    new THREE.MeshLambertMaterial({ map: nishatTex, transparent: true })
+  // Sandstone wall with open arches. The old black rectangles were solid panels,
+  // so the garden behind the gate was hidden.
+  const gateFace = new THREE.Shape();
+  gateFace.moveTo(-15, 0);
+  gateFace.lineTo(15, 0);
+  gateFace.lineTo(15, 13.5);
+  gateFace.lineTo(-15, 13.5);
+  gateFace.closePath();
+  const archOpening = (cx: number, radius: number, springY: number) => {
+    const hole = new THREE.Path();
+    hole.moveTo(cx - radius, 0);
+    hole.lineTo(cx - radius, springY);
+    hole.absarc(cx, springY, radius, PI, 0, true);
+    hole.lineTo(cx + radius, 0);
+    hole.closePath();
+    return hole;
+  };
+  gateFace.holes.push(archOpening(0, 3.75, 4.75));
+  gateFace.holes.push(archOpening(-9, 2.25, 4.25));
+  gateFace.holes.push(archOpening(9, 2.25, 4.25));
+  const gateWallGeo = new THREE.ExtrudeGeometry(gateFace, { depth: 3.6, bevelEnabled: false });
+  gateWallGeo.rotateY(PI / 2);
+  gateWallGeo.translate(-1.8, 0, 0);
+  const gateWall = new THREE.Mesh(
+    gateWallGeo,
+    new THREE.MeshLambertMaterial({ color: 0xc9ab85, flatShading: true, side: THREE.DoubleSide })
   );
-  facadePlane.position.set(1.85, 6.6, 0);
-  gatehouse.add(facadePlane);
+  gatehouse.add(gateWall);
 
   // Upper Timber Khatamband Balcony & Pagoda Eaves (Jharokha)
   const jharokha = new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.2, 11), matMughalCedar);

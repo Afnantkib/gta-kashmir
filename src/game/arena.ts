@@ -50,17 +50,14 @@ export function buildBattleArena(scene: THREE.Scene): ArenaManager {
   }
 
   // 1. Arena Side Boundaries & Styling (Roadway kept 100% open and unobstructed)
-  const wallMat = new THREE.MeshLambertMaterial({ color: 0x5a5d61 });
   const curbMat = new THREE.MeshLambertMaterial({ color: 0xd9534f }); // Racing red/white curbs
   const curbWhiteMat = new THREE.MeshLambertMaterial({ color: 0xf4f4f4 });
 
   // NOTE: southWall at z = -160 near Wazwan Darbar Hotel is removed so Boulevard Road stays open.
   // Side walls stay north of the hotel (hotel sits near z = -145) and off the driveable lanes.
 
-  // West Boundary Wall (behind hotel row, starts north of Wazwan Darbar)
-  const westWall = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.8, 88), wallMat);
-  westWall.position.set(ARENA_BOUNDS.MIN_X, 1.4, -28);
-  arenaGroup.add(westWall);
+  // The west boundary wall used to stand here and showed through the Nishat gate.
+  // The drive limit at MIN_X still keeps cars on the boulevard.
 
   // The lake-side boundary wall used to stand here and blocked the houseboats.
   // The drive limit at MAX_X still keeps cars on the promenade.
