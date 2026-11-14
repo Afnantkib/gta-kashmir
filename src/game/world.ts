@@ -340,17 +340,96 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
     rf.position.set(-33, h + 1.7, z);
     scene.add(rf);
 
-    if (isBurgerBarn) {
-      // Outdoor seating tables
-      const tableMat = mat(0x8a2318);
-      for (let tO = -4; tO <= 4; tO += 4) {
-        const tbl = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.8, 8), tableMat);
-        tbl.position.set(-23.5, 0.4, z + tO);
-        const umb = new THREE.Mesh(new THREE.ConeGeometry(1.8, 0.6, 8), mat(0xf2a900));
-        umb.position.set(-23.5, 2.1, z + tO);
-        scene.add(tbl, umb);
-      }
+  }
+
+  // Cafe tables, chairs, and umbrellas along both road shoulders.
+  // Hotel pavement is west of the lanes; the lake promenade is east. Nothing sits on the roadway.
+  {
+    let seed = 0x51f00d;
+    const rnd = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const umbrellaColors = [0xf2a900, 0xd62828, 0xf7f3ea, 0x2a6f68];
+    const spots: { x: number; z: number; yaw: number; color: number }[] = [];
+    const inGarden = (z: number) => z > -28 && z < 46;
+
+    const addSpot = (side: 'hotel' | 'lake', z: number) => {
+      const x = side === 'lake'
+        ? 9.8 + rnd() * 4.2
+        : (inGarden(z) ? -16.2 : -22.2) + rnd() * (inGarden(z) ? 5.2 : 11.4);
+      spots.push({
+        x,
+        z: z + (rnd() - 0.5) * 5,
+        yaw: rnd() * Math.PI * 2,
+        color: umbrellaColors[Math.floor(rnd() * umbrellaColors.length)],
+      });
+    };
+
+    let z = -400;
+    while (z < 388) {
+      z += 24 + rnd() * 22;
+      const lake = rnd() < 0.55;
+      const hotel = rnd() < 0.55;
+      if (lake) addSpot('lake', z);
+      if (hotel || !lake) addSpot('hotel', z + (rnd() - 0.5) * 8);
+      if (rnd() < 0.45) addSpot(rnd() < 0.5 ? 'lake' : 'hotel', z + 5 + rnd() * 4);
     }
+
+    const n = spots.length;
+    const chairN = n * 3;
+    const tableMat = mat(0x8a2318);
+    const chairMat = mat(0x6b442c);
+    const poleMat = mat(0x5c3a22);
+    const tables = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.85, 0.85, 0.8, 8), tableMat, n);
+    const poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.05, 0.05, 1.55, 6), poleMat, n);
+    const umbrellas = new THREE.InstancedMesh(
+      new THREE.ConeGeometry(1.55, 0.5, 8),
+      new THREE.MeshLambertMaterial({ color: 0xffffff }),
+      n
+    );
+    const seats = new THREE.InstancedMesh(new THREE.BoxGeometry(0.46, 0.08, 0.46), chairMat, chairN);
+    const backs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.46, 0.4, 0.08), chairMat, chairN);
+    const dummy = new THREE.Object3D();
+    const color = new THREE.Color();
+
+    spots.forEach((spot, i) => {
+      dummy.position.set(spot.x, 0.42, spot.z);
+      dummy.rotation.set(0, 0, 0);
+      dummy.updateMatrix();
+      tables.setMatrixAt(i, dummy.matrix);
+
+      dummy.position.set(spot.x, 1.25, spot.z);
+      dummy.updateMatrix();
+      poles.setMatrixAt(i, dummy.matrix);
+
+      dummy.position.set(spot.x, 2.05, spot.z);
+      dummy.updateMatrix();
+      umbrellas.setMatrixAt(i, dummy.matrix);
+      umbrellas.setColorAt(i, color.setHex(spot.color));
+
+      for (let c = 0; c < 3; c++) {
+        const ang = spot.yaw + c * ((Math.PI * 2) / 3);
+        const cx = spot.x + Math.cos(ang) * 1.28;
+        const cz = spot.z + Math.sin(ang) * 1.28;
+        const idx = i * 3 + c;
+        dummy.position.set(cx, 0.42, cz);
+        dummy.rotation.set(0, -ang, 0);
+        dummy.updateMatrix();
+        seats.setMatrixAt(idx, dummy.matrix);
+        dummy.position.set(cx + Math.cos(ang) * 0.2, 0.68, cz + Math.sin(ang) * 0.2);
+        dummy.updateMatrix();
+        backs.setMatrixAt(idx, dummy.matrix);
+      }
+    });
+
+    tables.instanceMatrix.needsUpdate = true;
+    poles.instanceMatrix.needsUpdate = true;
+    umbrellas.instanceMatrix.needsUpdate = true;
+    if (umbrellas.instanceColor) umbrellas.instanceColor.needsUpdate = true;
+    seats.instanceMatrix.needsUpdate = true;
+    backs.instanceMatrix.needsUpdate = true;
+    scene.add(tables, poles, umbrellas, seats, backs);
   }
 
   // 4b. Nishat Bagh (Garden of Bliss, 1633 AD) — Authentic Mughal Terraced Garden
