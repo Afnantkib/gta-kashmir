@@ -62,10 +62,8 @@ export function buildBattleArena(scene: THREE.Scene): ArenaManager {
   westWall.position.set(ARENA_BOUNDS.MIN_X, 1.4, -28);
   arenaGroup.add(westWall);
 
-  // East Boundary Wall / Lake Barrier (out in Dal Lake water, same northern span)
-  const eastWall = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.8, 88), wallMat);
-  eastWall.position.set(ARENA_BOUNDS.MAX_X, 1.4, -28);
-  arenaGroup.add(eastWall);
+  // The lake-side boundary wall used to stand here and blocked the houseboats.
+  // The drive limit at MAX_X still keeps cars on the promenade.
 
   // Red/White racing curbs along side boundaries (clear of all 4 road lanes)
   for (let z = -70; z <= 25; z += 6) {
