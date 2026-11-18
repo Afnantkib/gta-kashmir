@@ -5,7 +5,8 @@ import path from 'path';
 import { roomManager } from './server/roomManager.ts';
 import { storage } from './server/storage.ts';
 import { createAdvertisement, listAdvertisements, removeAdvertisement } from './server/advertisements.ts';
-import { globalRateLimit, rateLimit } from './server/rateLimit.ts';
+import { clientIp, globalRateLimit, rateLimit } from './server/rateLimit.ts';
+import { recordVisit } from './server/visits.ts';
 
 const app = express();
 const port = parseInt(process.env.PORT || '3000', 10);
@@ -16,6 +17,13 @@ app.use('/api', globalRateLimit(120, 10_000));
 app.use('/api', rateLimit({ key: 'api', limit: 40, windowMs: 60_000 }));
 app.use('/api', rateLimit({ key: 'api-burst', limit: 15, windowMs: 10_000 }));
 app.use('/assets', express.static(path.resolve(process.cwd(), 'public/assets')));
+
+app.use((req, _res, next) => {
+  if (req.method === 'GET' && (req.path === '/' || req.path === '/index.html')) {
+    recordVisit({ ip: clientIp(req), kind: 'access' });
+  }
+  next();
+});
 
 // API: Get Player Profile
 app.get('/api/player/:id', rateLimit({ key: 'profile', limit: 12, windowMs: 60_000 }), (req, res) => {
@@ -137,8 +145,8 @@ async function startServer() {
   }
 
   server.listen(port, '0.0.0.0', () => {
-    console.log(`[GTA Kashmir] Game server running at http://localhost:${port}`);
-    console.log(`[GTA Kashmir] WebSocket server mounted at ws://localhost:${port}/ws`);
+    console.log(`[BtA Kashmir] Game server running at http://localhost:${port}`);
+    console.log(`[BtA Kashmir] WebSocket server mounted at ws://localhost:${port}/ws`);
   });
 }
 

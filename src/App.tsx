@@ -330,9 +330,9 @@ function LiveTopFive({
   const showSelf = !!me && me.rank > 5;
   return (
     <div
-      className={`pointer-events-none w-[172px] rounded-xl bg-slate-950/85 border border-amber-400/35 backdrop-blur-md px-2 py-1.5 shadow-xl ${className}`}
+      className={`pointer-events-none w-[172px] rounded-xl bg-stone-950/55 border border-white/15 backdrop-blur-md px-2 py-1.5 shadow-xl ${className}`}
     >
-      <div className="flex items-center justify-between text-[9px] font-black tracking-[0.14em] text-amber-300/90 mb-1">
+      <div className="flex items-center justify-between text-[9px] font-black tracking-[0.14em] text-amber-100/80 mb-1">
         <span className="flex items-center gap-1">
           <Trophy className="w-3 h-3" /> TOP 5
         </span>
@@ -347,7 +347,7 @@ function LiveTopFive({
             <div
               key={row.playerId}
               className={`flex items-center gap-1 text-[11px] leading-tight py-px ${
-                mine ? 'text-cyan-200' : 'text-slate-200'
+                mine ? 'text-amber-100' : 'text-stone-200'
               }`}
             >
               <span className="w-3.5 font-mono text-amber-400/80">{row.rank}</span>
@@ -359,7 +359,7 @@ function LiveTopFive({
         })
       )}
       {showSelf && me && (
-        <div className="mt-0.5 pt-0.5 border-t border-white/10 flex items-center gap-1 text-[11px] leading-tight text-cyan-200">
+        <div className="mt-0.5 pt-0.5 border-t border-white/10 flex items-center gap-1 text-[11px] leading-tight text-amber-100">
           <span className="w-3.5 font-mono text-amber-400/80">{me.rank}</span>
           <span className="flex-1 truncate font-bold">{me.name}</span>
           <span className="font-mono tabular-nums text-rose-300">{me.kills}</span>
@@ -413,7 +413,7 @@ export default function App() {
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [chatInput, setChatInput] = useState('');
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const [callsign, setCallsign] = useState(() => `Driver_${Math.floor(1000 + Math.random() * 9000)}`);
+  const [callsign, setCallsign] = useState('Bashir Ahmed');
   const [adSession, setAdSession] = useState('');
   const callsignRef = useRef(callsign);
   const [activeMission, setActiveMission] = useState<MissionDefinition | null>(null);
@@ -1099,7 +1099,7 @@ export default function App() {
       adBoardsRef.current = mountBoulevardAds(scene);
       adBoardsRef.current.show(advertisementsRef.current);
     } catch (err) {
-      console.error('[GTA Kashmir] Failed to build Srinagar world:', err);
+      console.error('[BtA Kashmir] Failed to build Srinagar world:', err);
       showToast('World failed to load. Refresh the page.');
     }
 
@@ -2438,23 +2438,23 @@ export default function App() {
   const currentWeaponDef = equippedWeapon ? WEAPON_CONFIGS[equippedWeapon] : null;
 
   const lobbyChat = isChatOpen ? (
-    <div className="mt-2 pt-2 border-t border-slate-800">
+    <div className="mt-2 pt-2 border-t border-white/10">
       <div className="flex items-center justify-between pb-1.5 text-xs">
-        <div className="flex items-center gap-1.5 font-bold text-cyan-400">
+        <div className="flex items-center gap-1.5 font-bold text-amber-100">
           <MessageSquare className="w-3.5 h-3.5" /> Chat
         </div>
         <div className="flex items-center gap-1">
           <button
             onClick={() => setIsChatOpen(false)}
             title="Minimize chat window"
-            className="flex items-center gap-1 px-2 py-0.5 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white rounded text-[11px] font-semibold cursor-pointer transition-colors border border-slate-700"
+            className="flex items-center gap-1 px-2 py-0.5 bg-white/5 hover:bg-white/10 text-stone-200 rounded text-[11px] font-semibold cursor-pointer transition-colors border border-white/10"
           >
             <Minus className="w-3 h-3" /> Minimize
           </button>
           <button
             onClick={() => setIsChatOpen(false)}
             title="Close Chat"
-            className="p-1 hover:bg-slate-800 text-slate-400 hover:text-white rounded cursor-pointer transition-colors"
+            className="p-1 hover:bg-white/10 text-stone-400 hover:text-white rounded cursor-pointer transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -2462,14 +2462,14 @@ export default function App() {
       </div>
       <div className="h-28 overflow-y-auto space-y-1 text-xs pr-1 font-mono">
         {chatMessages.length === 0 ? (
-          <div className="text-slate-500 italic py-2 text-center">
+          <div className="text-stone-400 italic py-2 text-center">
             No messages yet. Say hello to other drivers!
           </div>
         ) : (
           chatMessages.map(msg => (
             <div key={msg.id} className="leading-tight">
-              <span className="font-bold text-cyan-400">{msg.senderName}: </span>
-              <span className="text-slate-200">{msg.text}</span>
+              <span className="font-bold text-amber-100">{msg.senderName}: </span>
+              <span className="text-stone-200">{msg.text}</span>
             </div>
           ))
         )}
@@ -2481,10 +2481,10 @@ export default function App() {
           onChange={e => setChatInput(e.target.value)}
           placeholder="Type message (Enter)..."
           maxLength={100}
-          className="flex-1 min-w-0 px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded text-xs text-white focus:outline-none focus:border-cyan-400"
+          className="flex-1 min-w-0 px-2.5 py-1.5 bg-white/5 border border-white/10 rounded text-xs text-white focus:outline-none focus:border-amber-100/70"
           autoFocus
         />
-        <button type="submit" className="p-1.5 bg-cyan-600 hover:bg-cyan-500 rounded text-white cursor-pointer">
+        <button type="submit" className="p-1.5 bg-amber-100 hover:bg-amber-50 rounded text-stone-950 cursor-pointer">
           <Send className="w-3.5 h-3.5" />
         </button>
       </form>
@@ -2493,11 +2493,11 @@ export default function App() {
     <button
       onClick={() => setIsChatOpen(true)}
       title="Expand chat window (Press Key T)"
-      className="mt-2 flex items-center gap-2 px-2 py-1 bg-slate-900/80 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 text-[11px] font-bold text-slate-200 rounded-lg cursor-pointer transition-colors"
+      className="mt-2 flex items-center gap-2 px-2 py-1 bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-stone-200 rounded-lg cursor-pointer transition-colors"
     >
-      <MessageSquare className="w-3.5 h-3.5 text-cyan-400" />
+      <MessageSquare className="w-3.5 h-3.5 text-amber-100" />
       <span>Chat ({chatMessages.length})</span>
-      <span className="text-[10px] px-1.5 py-0.5 bg-cyan-950 text-cyan-300 border border-cyan-800 rounded font-mono">
+      <span className="text-[10px] px-1.5 py-0.5 bg-stone-950/50 text-amber-100 border border-white/10 rounded font-mono">
         [T]
       </span>
     </button>
@@ -2529,93 +2529,92 @@ export default function App() {
 
       {/* Title & Start Screen */}
       {!hasStarted && (
-        <div className="absolute inset-0 z-50 flex flex-col items-center justify-center p-6">
+        <div className="absolute inset-0 z-50">
           <img
             src="/assets/start-bg.jpg?v=3"
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-slate-950/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-stone-950/80 via-stone-950/45 to-stone-950/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-stone-950/25" />
           <div className="absolute top-5 right-5 z-10">
             <LiveTopFive board={liveScoreboard} localId={playerIdRef.current} />
           </div>
-          <div className="relative z-10 text-center max-w-xl space-y-4">
-            <h1 className="text-6xl md:text-7xl font-extrabold tracking-tight text-white drop-shadow-lg font-['Outfit']">
-              BTA KASHMIR
-            </h1>
-            <p className="text-xl font-medium text-sky-200">
-              Boulevard Road · Dal Lake · Zabarwan Ridge · Battle Arena
-            </p>
-            <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-              Explore Srinagar's iconic Boulevard Road and dive into the chaotic <b>Dal Lake Mayhem Battle Arena</b>! Collect random weapon crates, blast opponents with rockets and EMPs, and survive the arena!
-            </p>
+          <div className="relative z-10 flex h-full items-end px-6 pb-8 md:items-center md:px-16 md:pb-0">
+            <div className="w-full max-w-xl">
+              <p className="text-[11px] font-bold tracking-[0.32em] text-amber-100/75">BATTERY AUTO KASHMIR</p>
+              <h1 className="mt-2 text-6xl font-black tracking-tight text-white font-['Outfit'] md:text-8xl">
+                BtA Kashmir
+              </h1>
+              <p className="mt-3 max-w-md text-base leading-relaxed text-stone-200/90">
+                Boulevard Road, the lake, and the arena. Drive the shore, pick up a weapon, and stay in the fight.
+              </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-              <div className="flex flex-col text-left">
-                <label className="text-xs text-slate-400 font-semibold mb-1">CALLSIGN / NAME</label>
-                <input
-                  type="text"
-                  value={callsign}
-                  onChange={e => setCallsign(e.target.value)}
-                  maxLength={16}
-                  className="px-4 py-2 bg-slate-900/90 border border-slate-700 rounded-lg text-white font-bold focus:outline-none focus:border-cyan-400"
-                />
+              <div className="mt-8 rounded-3xl border border-white/15 bg-stone-950/40 p-5 shadow-2xl backdrop-blur-md">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="flex flex-col text-left">
+                    <label className="mb-1.5 text-[10px] font-bold tracking-[0.18em] text-stone-300">CALLSIGN</label>
+                    <input
+                      type="text"
+                      value={callsign}
+                      onChange={e => setCallsign(e.target.value)}
+                      maxLength={16}
+                      className="rounded-xl border border-white/10 bg-white/10 px-3.5 py-2.5 text-white font-bold outline-none backdrop-blur-sm focus:border-amber-200/70"
+                    />
+                  </div>
+                  <div className="flex flex-col text-left">
+                    <label className="mb-1.5 text-[10px] font-bold tracking-[0.18em] text-stone-300">VEHICLE</label>
+                    <select
+                      value={selectedVehicle}
+                      onChange={e => setSelectedVehicle(e.target.value as VehicleCategory)}
+                      className="rounded-xl border border-white/10 bg-stone-950/70 px-3.5 py-2.5 text-white font-bold outline-none focus:border-amber-200/70"
+                    >
+                      <option value="auto">Electric Battery Auto</option>
+                      <option value="taxi">Ambassador Taxi</option>
+                      <option value="police">J&K Police Cruiser</option>
+                      <option value="bike">Royal Enfield Bullet 350</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                  <button
+                    onClick={() => {
+                      setHasStarted(true);
+                      switchGameMode('battle_arena');
+                      initAudio();
+                      playKashmiriSoundtrack();
+                    }}
+                    className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-100 px-5 py-3.5 font-['Outfit'] text-base font-black tracking-wide text-stone-950 transition hover:bg-amber-50 active:scale-[0.99]"
+                  >
+                    <Swords className="h-4 w-4" /> Enter the arena
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAdsOpen(true)}
+                    className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3.5 font-['Outfit'] text-sm font-bold tracking-wide text-stone-100 transition hover:bg-white/10"
+                  >
+                    <Megaphone className="h-4 w-4 text-amber-100" /> Ads
+                  </button>
+                </div>
               </div>
 
-              <div className="flex flex-col text-left">
-                <label className="text-xs text-slate-400 font-semibold mb-1">STARTING VEHICLE</label>
-                <select
-                  value={selectedVehicle}
-                  onChange={e => setSelectedVehicle(e.target.value as VehicleCategory)}
-                  className="px-4 py-2 bg-slate-900/90 border border-slate-700 rounded-lg text-white font-bold focus:outline-none focus:border-cyan-400"
-                >
-                  <option value="auto">Electric Battery Auto</option>
-                  <option value="taxi">Ambassador Taxi</option>
-                  <option value="police">J&K Police Cruiser</option>
-                  <option value="bike">Royal Enfield Bullet 350</option>
-                </select>
+              <div className={`mt-4 flex flex-wrap gap-2 text-[11px] font-semibold text-stone-200/80 ${isMobile ? 'hidden' : ''}`}>
+                {[
+                  ['WASD', 'Drive'],
+                  ['Space', 'Fire'],
+                  ['RMB', 'Aim'],
+                  ['Shift', 'Nitro'],
+                  ['Q', 'Dodge'],
+                  ['V', 'Garage'],
+                  ['B', 'Ads'],
+                  ['T', 'Chat'],
+                ].map(([key, label]) => (
+                  <span key={key} className="rounded-full border border-white/10 bg-stone-950/35 px-2.5 py-1 backdrop-blur-sm">
+                    <b className="text-amber-100/90">{key}</b> {label}
+                  </span>
+                ))}
               </div>
-            </div>
-
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <button
-                onClick={() => {
-                  setHasStarted(true);
-                  switchGameMode('battle_arena');
-                  initAudio();
-                  playKashmiriSoundtrack();
-                }}
-                className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-red-600 via-amber-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-slate-950 font-black text-xl tracking-wider rounded-xl shadow-xl shadow-red-600/30 transition-all transform hover:scale-105 active:scale-95 cursor-pointer font-['Outfit'] flex items-center justify-center gap-2"
-              >
-                <Swords className="w-5 h-5 text-slate-950" /> DAL LAKE MAYHEM (COMBAT)
-              </button>
-              <button
-                type="button"
-                onClick={() => setAdsOpen(true)}
-                className="w-full sm:w-auto px-6 py-3.5 bg-slate-950/80 border border-amber-400/70 text-amber-200 font-black tracking-wider rounded-xl hover:bg-slate-900 cursor-pointer font-['Outfit'] flex items-center justify-center gap-2"
-              >
-                <Megaphone className="w-5 h-5" /> ADVERTISEMENTS
-              </button>
-            </div>
-
-            <div className={`text-xs text-slate-400 flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-slate-800 ${isMobile ? 'hidden' : ''}`}>
-              <span><b>WASD / Arrows</b> Drive</span>
-              <span>·</span>
-              <span><b>Space / FIRE</b> Attack</span>
-              <span>·</span>
-              <span><b>RMB</b> Aim</span>
-              <span>·</span>
-              <span><b>Ctrl</b> Handbrake</span>
-              <span>·</span>
-              <span><b>Shift</b> Nitro Boost</span>
-              <span>·</span>
-              <span><b>Q</b> Evasive Dodge</span>
-              <span>·</span>
-              <span><b>V</b> Garage</span>
-              <span>·</span>
-              <span><b>B</b> Ads</span>
-              <span>·</span>
-              <span><b>T</b> Chat</span>
             </div>
           </div>
         </div>
@@ -2627,21 +2626,21 @@ export default function App() {
           {isMobile && (
             <div className="absolute top-2 left-2 right-2 z-30 flex items-start justify-between pointer-events-none">
               <div className="text-left">
-                <div className="text-[11px] font-bold font-mono text-rose-300 drop-shadow">
+                <div className="text-[11px] font-bold font-mono text-amber-100 drop-shadow">
                   HP {playerHealth}
                 </div>
               </div>
-              <div className="pointer-events-auto flex gap-1 bg-slate-950/80 border border-slate-700 rounded-xl p-1">
+              <div className="pointer-events-auto flex gap-1 rounded-xl border border-white/15 bg-stone-950/55 p-1 backdrop-blur-md">
                 <button
                   onClick={() => switchGameMode('battle_arena')}
-                  className={`p-2 rounded-lg ${gameMode === 'battle_arena' ? 'bg-amber-500 text-slate-950' : 'text-slate-300'}`}
+                  className={`p-2 rounded-lg ${gameMode === 'battle_arena' ? 'bg-amber-100 text-stone-950' : 'text-stone-300'}`}
                   title="Arena"
                 >
                   <Swords className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setAdsOpen(true)}
-                  className="p-2 rounded-lg text-amber-200"
+                  className="p-2 rounded-lg text-amber-100"
                   title="Advertisements"
                 >
                   <Megaphone className="w-4 h-4" />
@@ -2651,25 +2650,25 @@ export default function App() {
           )}
 
           {/* Top Center: Game Mode Switcher Tab Bar */}
-          <div className={`${isMobile ? 'hidden' : ''} absolute top-4 left-1/2 -translate-x-1/2 z-30 pointer-events-auto flex items-center p-1 bg-slate-950/85 border border-slate-700 rounded-2xl shadow-2xl backdrop-blur-md`}>
+          <div className={`${isMobile ? 'hidden' : ''} absolute top-4 left-1/2 -translate-x-1/2 z-30 pointer-events-auto flex items-center p-1 bg-stone-950/55 border border-white/15 rounded-2xl shadow-2xl backdrop-blur-md`}>
             <button
               onClick={() => switchGameMode('battle_arena')}
               className={`flex items-center gap-2 px-4 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
                 gameMode === 'battle_arena'
-                  ? 'bg-gradient-to-r from-red-600 via-amber-600 to-amber-500 text-slate-950 shadow-md shadow-amber-500/30'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-amber-100 text-stone-950'
+                  : 'text-stone-300 hover:text-white'
               }`}
             >
               <Swords className="w-3.5 h-3.5" />
-              <span>DAL LAKE MAYHEM (ARENA)</span>
+              <span>DAL LAKE MAYHEM</span>
             </button>
             <button
               type="button"
               onClick={() => setAdsOpen(true)}
-              className="flex items-center gap-2 px-4 py-1.5 rounded-xl text-xs font-black text-amber-200 hover:text-white cursor-pointer"
+              className="flex items-center gap-2 px-4 py-1.5 rounded-xl text-xs font-bold text-stone-200 hover:bg-white/10 cursor-pointer"
             >
-              <Megaphone className="w-3.5 h-3.5" />
-              <span>ADVERTISEMENTS</span>
+              <Megaphone className="w-3.5 h-3.5 text-amber-100" />
+              <span>ADS</span>
             </button>
           </div>
 
@@ -2685,8 +2684,8 @@ export default function App() {
                 </div>
               )}
             </div>
-            <div className="text-xs text-slate-400 font-semibold tracking-wide flex items-center gap-2">
-              <span className="text-cyan-400">{callsign}</span>
+            <div className="text-xs text-stone-300 font-semibold tracking-wide flex items-center gap-2">
+              <span className="text-amber-100">{callsign}</span>
               <span>·</span>
               <span className="flex items-center gap-1">
                 <Users className="w-3.5 h-3.5" />
@@ -2694,31 +2693,31 @@ export default function App() {
                   ? `${connectedPlayersCount} players · ${presence.bots} AI bots`
                   : 'Disconnected'}
               </span>
-              <span className="text-rose-300 font-mono">HP {playerHealth}</span>
+              <span className="text-amber-100 font-mono">HP {playerHealth}</span>
             </div>
           </div>
 
           {/* Top Center-Sub: Match Info in Battle Arena */}
           {gameMode === 'battle_arena' && !isMobile && (
             <div className="absolute top-16 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 pointer-events-none">
-              <div className="flex items-center gap-3 px-5 py-2 bg-slate-950/90 border border-slate-700/80 rounded-2xl shadow-xl backdrop-blur-md text-xs font-bold font-['Outfit']">
-                <div className="flex items-center gap-1.5 text-amber-400 font-mono text-sm uppercase">
+              <div className="flex items-center gap-3 px-5 py-2 bg-stone-950/55 border border-white/15 rounded-2xl shadow-xl backdrop-blur-md text-xs font-bold font-['Outfit'] text-stone-200">
+                <div className="flex items-center gap-1.5 text-amber-100 font-mono text-sm uppercase">
                   <span>{matchState.state}</span>
                   <span>
                     {Math.floor(matchState.timerSec / 60)}:
                     {String(Math.max(0, matchState.timerSec) % 60).padStart(2, '0')}
                   </span>
                 </div>
-                <div className="h-4 w-[1px] bg-slate-700" />
-                <span className="text-cyan-300">{presence.online} PLAYERS</span>
-                <span className="text-emerald-300">{presence.bots} AI BOTS</span>
-                <span className="text-sky-300">{presence.inRoom} ROOM</span>
-                <span className="text-emerald-400">{matchState.playersAlive} ALIVE</span>
-                <span className="text-amber-200">{presence.waiting} WAITING</span>
-                <span className="text-red-400">{kills} K / {deaths} D</span>
+                <div className="h-4 w-[1px] bg-white/15" />
+                <span>{presence.online} PLAYERS</span>
+                <span>{presence.bots} AI BOTS</span>
+                <span>{presence.inRoom} ROOM</span>
+                <span>{matchState.playersAlive} ALIVE</span>
+                <span>{presence.waiting} WAITING</span>
+                <span>{kills} K / {deaths} D</span>
               </div>
               {(serverAnnouncement || waitingForRound) && (
-                <div className="px-4 py-1 bg-amber-500/90 text-slate-950 text-[11px] font-black tracking-wider rounded-lg">
+                <div className="px-4 py-1 bg-amber-100 text-stone-950 text-[11px] font-black tracking-wider rounded-lg">
                   {waitingForRound && matchState.state === 'active' ? 'WAITING FOR NEXT ROUND' : serverAnnouncement}
                 </div>
               )}
@@ -2728,14 +2727,14 @@ export default function App() {
           {/* Top-Right: Vehicle switcher, garage, compact live top 5 */}
           <div className={`${isMobile ? 'hidden' : ''} absolute top-4 right-4 z-20 flex flex-col items-end gap-2`}>
           <div className="flex items-center gap-2 pointer-events-auto">
-            <div className="hidden md:flex items-center gap-1 bg-slate-950/80 border border-slate-700/70 p-1 rounded-xl backdrop-blur-md shadow-xl">
+            <div className="hidden md:flex items-center gap-1 bg-stone-950/55 border border-white/15 p-1 rounded-xl backdrop-blur-md shadow-xl">
               <button
                 onClick={() => switchVehicle('auto')}
                 title="Switch to Electric Battery Auto"
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                   selectedVehicle === 'auto'
-                    ? 'bg-cyan-500 text-slate-950 font-black shadow-md shadow-cyan-500/30'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                    ? 'bg-amber-100 text-stone-950 font-black'
+                    : 'text-stone-300 hover:text-white hover:bg-white/10'
                 }`}
               >
                 ⚡ Auto
@@ -2745,8 +2744,8 @@ export default function App() {
                 title="Switch to Ambassador Taxi"
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                   selectedVehicle === 'taxi'
-                    ? 'bg-cyan-500 text-slate-950 font-black shadow-md shadow-cyan-500/30'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                    ? 'bg-amber-100 text-stone-950 font-black'
+                    : 'text-stone-300 hover:text-white hover:bg-white/10'
                 }`}
               >
                 🚕 Taxi
@@ -2756,8 +2755,8 @@ export default function App() {
                 title="Switch to Police Cruiser"
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                   selectedVehicle === 'police'
-                    ? 'bg-cyan-500 text-slate-950 font-black shadow-md shadow-cyan-500/30'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                    ? 'bg-amber-100 text-stone-950 font-black'
+                    : 'text-stone-300 hover:text-white hover:bg-white/10'
                 }`}
               >
                 🚨 Police
@@ -2767,8 +2766,8 @@ export default function App() {
                 title="Switch to Bullet 350"
                 className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                   selectedVehicle === 'bike'
-                    ? 'bg-cyan-500 text-slate-950 font-black shadow-md shadow-cyan-500/30'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800'
+                    ? 'bg-amber-100 text-stone-950 font-black'
+                    : 'text-stone-300 hover:text-white hover:bg-white/10'
                 }`}
               >
                 🏍️ Bullet
@@ -2778,7 +2777,7 @@ export default function App() {
             <button
               onClick={() => setIsGarageOpen(true)}
               title="Open Garage Modal (Key V)"
-              className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-cyan-600 to-cyan-700 hover:from-cyan-500 hover:to-cyan-600 border border-cyan-400/50 rounded-lg text-white font-bold text-sm shadow-lg cursor-pointer font-['Outfit']"
+              className="flex items-center gap-1.5 px-3 py-2 bg-amber-100 hover:bg-amber-50 rounded-lg text-stone-950 font-bold text-sm cursor-pointer font-['Outfit']"
             >
               <Car className="w-4 h-4" /> GARAGE (V)
             </button>
@@ -2791,7 +2790,7 @@ export default function App() {
               {killFeed.map(item => (
                 <div
                   key={item.id}
-                  className="flex items-center gap-2 px-3 py-1.5 bg-slate-950/80 border border-red-500/40 rounded-lg text-xs font-mono text-slate-200 shadow-md backdrop-blur-sm animate-fadeIn"
+                  className="flex items-center gap-2 px-3 py-1.5 bg-stone-950/55 border border-white/15 rounded-lg text-xs font-mono text-stone-200 shadow-md backdrop-blur-sm"
                 >
                   <span className="text-base">{item.icon}</span>
                   <span className="font-bold">{item.text}</span>
@@ -2803,8 +2802,8 @@ export default function App() {
 
           {/* Active Mission HUD Card (Free Roam) */}
           {activeMission && gameMode === 'free_roam' && !isMobile && (
-            <div className="absolute top-20 left-4 z-20 w-80 bg-slate-950/85 border-l-4 border-amber-500 border-y border-r border-slate-700/80 p-3 rounded-r-xl shadow-2xl backdrop-blur-md">
-              <div className="flex items-center justify-between text-xs text-amber-400 font-bold mb-1">
+            <div className="absolute top-20 left-4 z-20 w-80 bg-stone-950/55 border border-white/15 p-3 rounded-2xl shadow-2xl backdrop-blur-md">
+              <div className="flex items-center justify-between text-xs text-amber-100 font-bold mb-1">
                 <span className="flex items-center gap-1.5">
                   <Flag className="w-3.5 h-3.5" /> MISSION IN PROGRESS
                 </span>
@@ -2825,8 +2824,8 @@ export default function App() {
 
           {/* Clash Notification Banner */}
           {clashNotification && !isMobile && (
-            <div className="absolute top-24 left-1/2 -translate-x-1/2 z-20 px-5 py-2.5 bg-slate-950/90 border border-cyan-400/80 rounded-xl shadow-2xl text-xs sm:text-sm font-bold text-cyan-300 font-['Outfit'] backdrop-blur-md pointer-events-none flex items-center gap-2 animate-bounce">
-              <Sparkles className="w-4 h-4 text-cyan-400 animate-spin" />
+            <div className="absolute top-24 left-1/2 -translate-x-1/2 z-20 px-5 py-2.5 bg-stone-950/70 border border-white/15 rounded-xl shadow-2xl text-xs sm:text-sm font-bold text-amber-100 font-['Outfit'] backdrop-blur-md pointer-events-none flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-amber-100" />
               <span>{clashNotification}</span>
             </div>
           )}
@@ -2834,7 +2833,7 @@ export default function App() {
           {/* Toast Notification */}
           {toastMessage && (
             <div
-              className={`absolute left-1/2 -translate-x-1/2 z-30 bg-slate-900/90 border border-amber-400/50 rounded-lg shadow-lg text-white font-['Outfit'] pointer-events-none ${
+              className={`absolute left-1/2 -translate-x-1/2 z-30 bg-stone-950/70 border border-white/15 rounded-lg shadow-lg text-amber-50 font-['Outfit'] pointer-events-none ${
                 isMobile ? 'top-12 max-w-[70vw] px-3 py-1 text-[11px] font-bold' : 'top-36 px-6 py-2.5 text-sm font-bold'
               }`}
             >
@@ -2858,8 +2857,8 @@ export default function App() {
                 <div
                   className={`absolute mt-20 px-2 py-1 rounded border text-[10px] font-black tracking-wider ${
                     lockHud.progress >= 1
-                      ? 'border-red-400 text-red-300 bg-red-950/70'
-                      : 'border-cyan-400 text-cyan-200 bg-slate-950/70'
+                      ? 'border-amber-100 text-amber-100 bg-stone-950/70'
+                      : 'border-white/20 text-stone-200 bg-stone-950/70'
                   }`}
                 >
                   {lockHud.progress >= 1 ? `LOCK ${lockHud.name}` : `ACQUIRING ${Math.round(lockHud.progress * 100)}%`}
@@ -2869,8 +2868,8 @@ export default function App() {
           )}
 
           {!isAlive && (
-            <div className="absolute inset-0 z-40 pointer-events-none flex flex-col items-center justify-center bg-slate-950/55">
-              <div className="text-rose-400 font-black text-3xl tracking-wider font-['Outfit']">ELIMINATED</div>
+            <div className="absolute inset-0 z-40 pointer-events-none flex flex-col items-center justify-center bg-stone-950/55">
+              <div className="text-amber-100 font-black text-3xl tracking-wider font-['Outfit']">ELIMINATED</div>
               <div className="text-white text-lg mt-2 font-bold">
                 Respawn in {Math.max(0, respawnCountdown)}s
               </div>
@@ -2881,7 +2880,7 @@ export default function App() {
           )}
 
           {nearbyPickup && gameMode === 'free_roam' && !isMobile && (
-            <div className={`absolute left-1/2 -translate-x-1/2 z-30 px-6 py-3 bg-slate-950/95 border border-amber-400/80 rounded-2xl shadow-2xl text-center font-['Outfit'] pointer-events-none ${isMobile ? 'bottom-40 max-w-[80vw] px-3 py-2' : 'bottom-36'}`}>
+            <div className={`absolute left-1/2 -translate-x-1/2 z-30 px-6 py-3 bg-stone-950/70 border border-white/15 rounded-2xl shadow-2xl text-center font-['Outfit'] pointer-events-none ${isMobile ? 'bottom-40 max-w-[80vw] px-3 py-2' : 'bottom-36'}`}>
               <div className="text-amber-300 text-lg font-black tracking-wide">
                 DRIVE OVER TO COLLECT
               </div>
@@ -2896,7 +2895,7 @@ export default function App() {
 
           {/* Bottom-Left: 2D Radar Minimap */}
           <div className={`${isMobile ? 'hidden' : ''} absolute bottom-4 left-4 z-20 pointer-events-auto`}>
-            <div className="relative border-2 border-slate-600 rounded-xl overflow-hidden shadow-2xl bg-slate-950/80">
+            <div className="relative border border-white/15 rounded-xl overflow-hidden shadow-2xl bg-stone-950/55">
               <canvas ref={minimapCanvasRef} width={160} height={128} className="block" />
               <div className="absolute bottom-1 right-2 text-[10px] text-slate-400 font-bold tracking-wider">
                 {gameMode === 'battle_arena' ? 'ARENA' : 'SRINAGAR'}
@@ -2905,13 +2904,13 @@ export default function App() {
           </div>
 
           {gameMode === 'free_roam' && !isMobile && (
-            <div className="absolute bottom-28 right-4 z-20 min-w-[240px] p-3 bg-slate-950/90 border border-slate-700/80 rounded-2xl shadow-2xl backdrop-blur-md pointer-events-auto">
-              <div className="flex items-center justify-between text-[10px] font-bold font-['Outfit'] text-red-400">
+            <div className="absolute bottom-28 right-4 z-20 min-w-[240px] p-3 bg-stone-950/55 border border-white/15 rounded-2xl shadow-2xl backdrop-blur-md pointer-events-auto">
+              <div className="flex items-center justify-between text-[10px] font-bold font-['Outfit'] text-amber-100">
                 <span>HP</span>
                 <span className="font-mono text-white">{playerHealth}</span>
               </div>
-              <div className="h-2 w-full bg-slate-900 rounded-full overflow-hidden border border-slate-700 mt-0.5">
-                <div className="h-full bg-rose-500" style={{ width: `${Math.max(0, playerHealth)}%` }} />
+              <div className="h-2 w-full bg-stone-950/80 rounded-full overflow-hidden border border-white/10 mt-0.5">
+                <div className="h-full bg-amber-100" style={{ width: `${Math.max(0, playerHealth)}%` }} />
               </div>
               {lobbyChat}
             </div>
@@ -2919,24 +2918,17 @@ export default function App() {
 
           {/* Bottom Left-Center: Combat Health & Defensive Ability Gauge (Battle Arena) */}
           {gameMode === 'battle_arena' && !isMobile && (
-            <div className="absolute bottom-4 left-48 z-20 flex flex-col gap-2 p-3 bg-slate-950/90 border border-slate-700/80 rounded-2xl shadow-2xl backdrop-blur-md pointer-events-auto min-w-[240px]">
-              {/* Health Bar */}
+            <div className="absolute bottom-4 left-48 z-20 flex flex-col gap-2 p-3 bg-stone-950/55 border border-white/15 rounded-2xl shadow-2xl backdrop-blur-md pointer-events-auto min-w-[240px]">
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-xs font-bold font-['Outfit']">
-                  <span className="flex items-center gap-1 text-red-400">
+                  <span className="flex items-center gap-1 text-amber-100">
                     <Shield className="w-3.5 h-3.5" /> HP
                   </span>
                   <span className="font-mono text-white">{playerHealth} / 100</span>
                 </div>
-                <div className="h-3 w-full bg-slate-900 rounded-full overflow-hidden border border-slate-700">
+                <div className="h-3 w-full bg-stone-950/80 rounded-full overflow-hidden border border-white/10">
                   <div
-                    className={`h-full transition-all duration-200 ${
-                      playerHealth > 50
-                        ? 'bg-gradient-to-r from-emerald-500 to-green-400'
-                        : playerHealth > 25
-                        ? 'bg-gradient-to-r from-amber-500 to-yellow-400'
-                        : 'bg-gradient-to-r from-red-600 to-rose-500 animate-pulse'
-                    }`}
+                    className="h-full bg-amber-100 transition-all duration-200"
                     style={{ width: `${Math.max(0, playerHealth)}%` }}
                   />
                 </div>
@@ -2948,18 +2940,18 @@ export default function App() {
           {/* Bottom-Right: Active Weapon Card & Fire Button (Battle Arena) */}
           {gameMode === 'battle_arena' && !isMobile && (
             <div className="absolute bottom-4 right-4 z-20 flex flex-col items-end gap-2 pointer-events-auto">
-              <div className="flex items-center gap-3 p-3.5 bg-slate-950/95 border border-slate-700/80 rounded-2xl shadow-2xl backdrop-blur-md">
-                <div className="text-4xl p-2 bg-slate-900 border border-slate-800 rounded-xl">
+              <div className="flex items-center gap-3 p-3.5 bg-stone-950/55 border border-white/15 rounded-2xl shadow-2xl backdrop-blur-md">
+                <div className="text-4xl p-2 bg-white/5 border border-white/10 rounded-xl">
                   {currentWeaponDef ? currentWeaponDef.icon : '📦'}
                 </div>
                 <div className="text-left font-['Outfit'] pr-2">
-                  <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">
+                  <div className="text-xs text-stone-300 font-bold uppercase tracking-wider">
                     {currentWeaponDef ? currentWeaponDef.categoryName : 'Weapon Slot'}
                   </div>
                   <div className="text-lg font-black text-white leading-tight">
                     {currentWeaponDef ? currentWeaponDef.name : 'Drive over crates!'}
                   </div>
-                  <div className="text-xs font-mono font-bold mt-0.5 text-cyan-400">
+                  <div className="text-xs font-mono font-bold mt-0.5 text-amber-100">
                     {currentWeaponDef ? `AMMO: ${ammo} · CD: ${(weaponCooldownMs / 1000).toFixed(1)}s` : 'DRIVE OVER CRATES'}
                   </div>
                 </div>
@@ -2967,10 +2959,10 @@ export default function App() {
                 <button
                   onClick={fireWeapon}
                   disabled={!currentWeaponDef || ammo <= 0 || !isAlive}
-                  className={`px-5 py-3 rounded-xl font-black text-sm tracking-wider font-['Outfit'] shadow-xl transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-5 py-3 rounded-xl font-black text-sm tracking-wide font-['Outfit'] transition-all cursor-pointer flex items-center gap-1.5 ${
                     currentWeaponDef && ammo > 0 && isAlive
-                      ? 'bg-gradient-to-r from-red-600 via-amber-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-slate-950 shadow-amber-500/30 transform hover:scale-105 active:scale-95'
-                      : 'bg-slate-800/60 text-slate-500 border border-slate-700 cursor-not-allowed'
+                      ? 'bg-amber-100 text-stone-950 hover:bg-amber-50'
+                      : 'bg-white/5 text-stone-500 border border-white/10 cursor-not-allowed'
                   }`}
                 >
                   <Crosshair className="w-4 h-4" />
@@ -2990,10 +2982,10 @@ export default function App() {
                       disabled={owned <= 0}
                       className={`px-1.5 py-1 rounded-md text-[10px] font-bold border ${
                         active
-                          ? 'bg-amber-500 text-slate-950 border-amber-300'
+                          ? 'bg-amber-100 text-stone-950 border-amber-100'
                           : owned > 0
-                          ? 'bg-slate-900/90 text-white border-slate-600'
-                          : 'bg-slate-950/60 text-slate-600 border-slate-800 cursor-not-allowed'
+                          ? 'bg-stone-950/55 text-stone-100 border-white/15'
+                          : 'bg-stone-950/40 text-stone-500 border-white/5 cursor-not-allowed'
                       }`}
                       title={`${idx + 1}: ${def.name}`}
                     >
@@ -3005,7 +2997,7 @@ export default function App() {
 
               {/* Speedometer Cluster */}
               <div className="flex items-baseline justify-end gap-1 font-['Outfit'] pr-2">
-                <span className="text-4xl font-black text-cyan-400 tabular-nums drop-shadow-lg">
+                <span className="text-4xl font-black text-amber-100 tabular-nums">
                   {speedKmh}
                 </span>
                 <span className="text-xs font-bold text-slate-400 tracking-wider">KM/H</span>
@@ -3017,14 +3009,14 @@ export default function App() {
           {gameMode === 'free_roam' && !isMobile && (
             <div className="absolute bottom-4 right-4 z-20 text-right pointer-events-none">
               <div className="flex flex-col items-end gap-2 pointer-events-auto">
-                <div className="flex items-center gap-3 p-3 bg-slate-950/90 border border-slate-700/80 rounded-2xl shadow-xl backdrop-blur-md">
+                <div className="flex items-center gap-3 p-3 bg-stone-950/55 border border-white/15 rounded-2xl shadow-xl backdrop-blur-md">
                   <div className="text-3xl">{currentWeaponDef ? currentWeaponDef.icon : '🔫'}</div>
                   <div className="text-left font-['Outfit']">
-                    <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Street Weapon</div>
+                    <div className="text-[10px] text-stone-300 font-bold uppercase tracking-wider">Street Weapon</div>
                     <div className="text-sm font-black text-white leading-tight">
                       {currentWeaponDef ? currentWeaponDef.name : 'Collect a pickup'}
                     </div>
-                    <div className="text-[11px] font-mono text-cyan-400">
+                    <div className="text-[11px] font-mono text-amber-100">
                       {currentWeaponDef ? `AMMO ${ammo} · SPACE to fire` : 'Drive over a weapon on the road'}
                     </div>
                   </div>
@@ -3033,8 +3025,8 @@ export default function App() {
                     disabled={!currentWeaponDef || ammo <= 0 || !isAlive}
                     className={`px-3 py-2 rounded-xl font-black text-xs ${
                       currentWeaponDef && ammo > 0 && isAlive
-                        ? 'bg-amber-500 text-slate-950'
-                        : 'bg-slate-800 text-slate-500'
+                        ? 'bg-amber-100 text-stone-950'
+                        : 'bg-white/5 text-stone-500'
                     }`}
                   >
                     FIRE
@@ -3052,10 +3044,10 @@ export default function App() {
                         disabled={owned <= 0}
                         className={`px-1.5 py-1 rounded-md text-[10px] font-bold border ${
                           active
-                            ? 'bg-amber-500 text-slate-950 border-amber-300'
+                            ? 'bg-amber-100 text-stone-950 border-amber-100'
                             : owned > 0
-                            ? 'bg-slate-900/90 text-white border-slate-600'
-                            : 'bg-slate-950/60 text-slate-600 border-slate-800 cursor-not-allowed'
+                            ? 'bg-stone-950/55 text-stone-100 border-white/15'
+                            : 'bg-stone-950/40 text-stone-500 border-white/5 cursor-not-allowed'
                         }`}
                         title={`${idx + 1}: ${def.name}`}
                       >
@@ -3066,7 +3058,7 @@ export default function App() {
                 </div>
               </div>
               <div className="flex items-baseline justify-end gap-1 font-['Outfit'] mt-2 pointer-events-none">
-                <span className="text-5xl font-black text-cyan-400 tabular-nums drop-shadow-lg">
+                <span className="text-5xl font-black text-amber-100 tabular-nums">
                   {speedKmh}
                 </span>
                 <span className="text-sm font-bold text-slate-400 tracking-wider">KM/H</span>
@@ -3079,14 +3071,14 @@ export default function App() {
 
           {/* Bottom-Center: Available Missions Pill Bar (Free Roam) */}
           {!activeMission && gameMode === 'free_roam' && !isMobile && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-slate-950/85 border border-slate-700/60 p-1.5 rounded-xl backdrop-blur-md shadow-2xl pointer-events-auto max-w-[90vw] overflow-x-auto">
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-stone-950/55 border border-white/15 p-1.5 rounded-xl backdrop-blur-md shadow-2xl pointer-events-auto max-w-[90vw] overflow-x-auto">
               {MISSIONS.map(m => (
                 <button
                   key={m.id}
                   onClick={() => startMission(m)}
-                  className="px-3 py-1.5 bg-slate-800/90 hover:bg-amber-500 hover:text-slate-950 border border-slate-700 hover:border-amber-400 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5"
+                  className="px-3 py-1.5 bg-white/5 hover:bg-amber-100 hover:text-stone-950 border border-white/10 rounded-lg text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 text-stone-100"
                 >
-                  <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                  <Trophy className="w-3.5 h-3.5 text-amber-100" />
                   {m.title}
                 </button>
               ))}
@@ -3103,7 +3095,7 @@ export default function App() {
                       touchSteerRef.current.left = held;
                       isMobileRef.current = true;
                     }}
-                    className="w-[68px] h-[68px] rounded-2xl bg-slate-900/90 border-2 border-white/20 text-white flex items-center justify-center shadow-xl active:bg-cyan-500 active:text-slate-950"
+                    className="w-[68px] h-[68px] rounded-2xl bg-stone-950/70 border border-white/15 text-stone-100 flex items-center justify-center shadow-xl active:bg-amber-100 active:text-stone-950"
                   />
                   <MobileHoldButton
                     label={
@@ -3116,7 +3108,7 @@ export default function App() {
                       touchBrakeRef.current = held;
                       isMobileRef.current = true;
                     }}
-                    className="w-[68px] h-[68px] rounded-2xl bg-red-950/90 border-2 border-red-400/70 text-red-200 flex items-center justify-center shadow-xl active:bg-red-500 active:text-white"
+                    className="w-[68px] h-[68px] rounded-2xl bg-stone-950/70 border border-white/15 text-amber-100 flex items-center justify-center shadow-xl active:bg-amber-100 active:text-stone-950"
                   />
                   <MobileHoldButton
                     label={<ChevronRight className="w-9 h-9" />}
@@ -3124,7 +3116,7 @@ export default function App() {
                       touchSteerRef.current.right = held;
                       isMobileRef.current = true;
                     }}
-                    className="w-[68px] h-[68px] rounded-2xl bg-slate-900/90 border-2 border-white/20 text-white flex items-center justify-center shadow-xl active:bg-cyan-500 active:text-slate-950"
+                    className="w-[68px] h-[68px] rounded-2xl bg-stone-950/70 border border-white/15 text-stone-100 flex items-center justify-center shadow-xl active:bg-amber-100 active:text-stone-950"
                   />
                 </div>
                 <MobileHoldButton
@@ -3140,8 +3132,8 @@ export default function App() {
                   onTap={fireWeapon}
                   className={`w-[92px] h-[92px] rounded-full border-4 flex items-center justify-center shadow-2xl font-['Outfit'] ${
                     currentWeaponDef && ammo > 0
-                      ? 'bg-gradient-to-br from-red-600 to-amber-500 border-amber-200 text-slate-950'
-                      : 'bg-slate-800/90 border-slate-600 text-slate-400'
+                      ? 'bg-amber-100 border-amber-50 text-stone-950'
+                      : 'bg-stone-950/70 border-white/15 text-stone-400'
                   }`}
                 />
               </div>
@@ -3153,10 +3145,10 @@ export default function App() {
       {/* Vehicle Garage Modal */}
       {isGarageOpen && (
         <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="bg-stone-950/80 border border-white/15 rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-4 backdrop-blur-md">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <h2 className="text-2xl font-black text-white font-['Outfit'] flex items-center gap-2">
-                <Car className="w-6 h-6 text-cyan-400" /> Lakeside Garage
+                <Car className="w-6 h-6 text-amber-100" /> Lakeside Garage
               </h2>
               <button
                 onClick={() => setIsGarageOpen(false)}
@@ -3175,7 +3167,7 @@ export default function App() {
                   <div
                     key={vId}
                     className={`p-4 rounded-xl border transition-all ${
-                      isSelected ? 'border-cyan-400 bg-cyan-950/30' : 'border-slate-700 bg-slate-800/40 hover:border-slate-500'
+                      isSelected ? 'border-amber-100/70 bg-amber-100/10' : 'border-white/10 bg-white/5 hover:border-white/25'
                     }`}
                   >
                     <div className="flex items-start justify-between">
@@ -3194,8 +3186,8 @@ export default function App() {
                         onClick={() => switchVehicle(vId)}
                         className={`w-full py-2 rounded-lg text-xs font-bold cursor-pointer transition-all ${
                           isSelected
-                            ? 'bg-cyan-500 text-slate-950 font-black'
-                            : 'bg-emerald-600 hover:bg-emerald-500 text-white font-bold'
+                            ? 'bg-amber-100 text-stone-950 font-black'
+                            : 'bg-white/10 hover:bg-amber-100 hover:text-stone-950 text-stone-100 font-bold'
                         }`}
                       >
                         {isSelected ? 'CURRENTLY DRIVING' : 'DRIVE THIS VEHICLE'}
@@ -3212,7 +3204,7 @@ export default function App() {
       {/* Match Results / Winner Celebration (auto-advances with the round) */}
       {isMatchResultsOpen && (
         <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md pointer-events-none">
-          <div className="bg-slate-900 border-2 border-amber-500/80 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl text-center space-y-4 animate-fade-in-up">
+          <div className="bg-stone-950/85 border border-white/15 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl text-center space-y-4 backdrop-blur-md">
             <div className="text-6xl animate-bounce">🎆🏆🎆</div>
             <h2 className="text-4xl font-black text-amber-300 font-['Outfit'] tracking-tight">
               {matchState.sharedVictory ? 'SHARED VICTORY!' : 'WE HAVE A WINNER!'}
@@ -3235,7 +3227,7 @@ export default function App() {
               </div>
               <div>
                 <div className="text-[10px] text-slate-400 uppercase">K/D</div>
-                <div className="text-xl font-black font-mono text-cyan-400">
+                <div className="text-xl font-black font-mono text-amber-100">
                   {kills > 0 && deaths === 0 ? '∞' : (kills / Math.max(1, deaths)).toFixed(2)}
                 </div>
               </div>

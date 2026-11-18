@@ -115,11 +115,11 @@ export default function AdBoard({ open, ads, posterName, playerId, sessionToken,
   };
 
   return (
-    <div className="absolute inset-0 z-[70] flex items-end sm:items-center justify-center p-3 sm:p-6 bg-slate-950/70 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-amber-500/40 bg-slate-950/95 shadow-2xl shadow-black/50">
+    <div className="absolute inset-0 z-[70] flex items-end sm:items-center justify-center p-3 sm:p-6 bg-stone-950/60 backdrop-blur-sm">
+      <div className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-stone-950/90 shadow-2xl">
         <div className="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3 sm:px-5">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-slate-950">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-stone-950">
               <Megaphone className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -232,7 +232,7 @@ export default function AdBoard({ open, ads, posterName, playerId, sessionToken,
             <button
               type="submit"
               disabled={busy}
-              className="mt-1 rounded-xl bg-gradient-to-r from-amber-500 to-amber-300 px-4 py-2.5 font-['Outfit'] text-sm font-black tracking-wide text-slate-950 disabled:opacity-60"
+              className="mt-1 rounded-xl bg-amber-100 px-4 py-2.5 font-['Outfit'] text-sm font-black tracking-wide text-stone-950 disabled:opacity-60"
             >
               {busy ? 'POSTING…' : 'LIST ADVERTISEMENT'}
             </button>
@@ -249,7 +249,7 @@ function FilterChip({ label, active, onClick }: { label: string; active: boolean
       type="button"
       onClick={onClick}
       className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-black tracking-wide ${
-        active ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:text-white'
+        active ? 'bg-amber-100 text-stone-950' : 'bg-white/10 text-stone-200 hover:text-white'
       }`}
     >
       {label}

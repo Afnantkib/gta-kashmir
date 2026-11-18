@@ -53,6 +53,25 @@ db.exec(`
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
   );
+  CREATE TABLE IF NOT EXISTS visitors (
+    ip TEXT PRIMARY KEY,
+    first_seen TEXT NOT NULL,
+    last_seen TEXT NOT NULL,
+    access_count INTEGER NOT NULL DEFAULT 0,
+    play_count INTEGER NOT NULL DEFAULT 0,
+    last_name TEXT NOT NULL DEFAULT '',
+    last_player_id TEXT NOT NULL DEFAULT '',
+    last_event TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS visit_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ip TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    name TEXT NOT NULL DEFAULT '',
+    player_id TEXT NOT NULL DEFAULT '',
+    at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS visit_events_ip ON visit_events(ip, kind, id);
 `);
 
 function metaGet(key: string): string | undefined {
@@ -163,10 +182,10 @@ function migrateJsonOnce() {
 
     metaSet('json_import', now);
     db.exec('COMMIT');
-    console.log(`[GTA Kashmir] SQLite ready. Imported ${players} drivers, ${claims} reward claims, ${ads} advertisements.`);
+    console.log(`[BtA Kashmir] SQLite ready. Imported ${players} drivers, ${claims} reward claims, ${ads} advertisements.`);
   } catch (err) {
     db.exec('ROLLBACK');
-    console.error('[GTA Kashmir] SQLite import failed:', err);
+    console.error('[BtA Kashmir] SQLite import failed:', err);
     throw err;
   }
 }

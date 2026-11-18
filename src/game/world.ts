@@ -496,7 +496,7 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
   jharokhaRoof.position.set(0, 16.8, 0);
   gatehouse.add(jharokha, jharokhaRoof);
 
-  // Historic Signboard: NISHAT BAGH · GARDEN OF BLISS
+  // Roadside sign: Battery Auto Kashmir
   function nishatSignTex() {
     const c = document.createElement('canvas');
     c.width = 1024;
@@ -510,11 +510,11 @@ export function buildSrinagarWorld(scene: THREE.Scene): WorldObjects {
     // Gold lettering
     ctx.fillStyle = '#fce588';
     ctx.textAlign = 'center';
-    ctx.font = 'bold 44px Georgia, serif';
-    ctx.fillText('NISHAT BAGH · باغِ نشاط', 512, 60);
+    ctx.font = 'bold 40px Georgia, serif';
+    ctx.fillText('BATTERY AUTO KASHMIR', 512, 60);
     ctx.font = '600 28px Arial, sans-serif';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText('THE GARDEN OF BLISS · ESTD. 1633 AD (ASIF KHAN)', 512, 112);
+    ctx.fillText('BtA KASHMIR · SRINAGAR BOULEVARD', 512, 112);
     return new THREE.CanvasTexture(c);
   }
 

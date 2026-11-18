@@ -1,6 +1,7 @@
 import { randomBytes } from 'crypto';
 import { WebSocket, WebSocketServer } from 'ws';
 import { claimSocket, releaseSocket, socketIp } from './rateLimit.ts';
+import { recordVisit } from './visits.ts';
 import {
   PlayerInputPacket,
   PlayerServerState,
@@ -271,6 +272,7 @@ export class RoomManager {
               const vCategory: VehicleCategory = vehicle || 'auto';
               const selectedMode: GameMode = mode === 'battle_arena' ? 'battle_arena' : 'free_roam';
               const profile = storage.getOrCreateProfile(playerId, name);
+              recordVisit({ ip, kind: 'play', name: profile.name, playerId });
 
               const existing = this.clients.get(playerId);
               const matchIsLive =
