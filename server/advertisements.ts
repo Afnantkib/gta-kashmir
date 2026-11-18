@@ -1,6 +1,5 @@
 import { randomBytes, timingSafeEqual } from 'crypto';
-import fs from 'fs';
-import path from 'path';
+import { db, transaction } from './db.ts';
 import {
   AD_LIMITS,
   Advertisement,
@@ -13,11 +12,49 @@ interface StoredAd extends Advertisement {
   manageToken: string;
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'server_data');
-const ADS_FILE = path.resolve(DATA_DIR, 'advertisements.json');
+type AdRow = {
+  id: string;
+  brand: string;
+  headline: string;
+  details: string;
+  offer: string;
+  category: string;
+  posted_by: string;
+  created_at: string;
+  owner_id: string;
+  manage_token: string;
+};
 
 const recentPosts = new Map<string, number>();
 const POST_GAP_MS = 12_000;
+
+const listAds = db.prepare('SELECT * FROM advertisements ORDER BY created_at DESC');
+const insertAd = db.prepare(`
+  INSERT INTO advertisements (
+    id, brand, headline, details, offer, category, posted_by, created_at, owner_id, manage_token
+  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+`);
+const deleteAd = db.prepare('DELETE FROM advertisements WHERE id = ?');
+const trimAds = db.prepare(`
+  DELETE FROM advertisements
+  WHERE id NOT IN (SELECT id FROM advertisements ORDER BY created_at DESC LIMIT ?)
+`);
+
+function toStored(row: AdRow): StoredAd {
+  return {
+    id: row.id,
+    brand: row.brand,
+    headline: row.headline,
+    details: row.details,
+    offer: row.offer,
+    category: row.category as Advertisement['category'],
+    postedBy: row.posted_by,
+    createdAt: row.created_at,
+    featured: false,
+    ownerId: row.owner_id,
+    manageToken: row.manage_token,
+  };
+}
 
 function toPublic(ad: StoredAd): Advertisement {
   return {
@@ -41,39 +78,11 @@ function tokensMatch(a: string, b: string) {
 }
 
 function loadPlayerAds(): StoredAd[] {
-  try {
-    if (!fs.existsSync(ADS_FILE)) return [];
-    const raw = JSON.parse(fs.readFileSync(ADS_FILE, 'utf-8'));
-    const rows = Array.isArray(raw) ? raw : raw?.ads;
-    if (!Array.isArray(rows)) return [];
-    return rows.filter(isStoredAd);
-  } catch (err) {
-    console.error('[Advertisements] Failed to read listings:', err);
-    return [];
-  }
-}
-
-function isStoredAd(row: unknown): row is StoredAd {
-  if (!row || typeof row !== 'object') return false;
-  const ad = row as Advertisement;
-  return Boolean(ad.id && ad.brand && ad.headline && ad.category && !ad.featured && !String(ad.id).startsWith('seed_'));
-}
-
-function savePlayerAds(ads: StoredAd[]) {
-  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
-  const tmp = `${ADS_FILE}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(ads, null, 2), 'utf-8');
-  fs.renameSync(tmp, ADS_FILE);
+  return (listAds.all() as AdRow[]).map(toStored);
 }
 
 function publicList(ads: StoredAd[]): Advertisement[] {
-  return [
-    ...ads
-      .slice()
-      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
-      .map(toPublic),
-    ...SEED_ADVERTISEMENTS,
-  ];
+  return [...ads.map(toPublic), ...SEED_ADVERTISEMENTS];
 }
 
 export function listAdvertisements(): Advertisement[] {
@@ -120,12 +129,23 @@ export function createAdvertisement(
     manageToken,
   };
 
-  const next = [stored, ...playerAds]
-    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
-    .slice(0, AD_LIMITS.maxPlayerAds);
-  savePlayerAds(next);
+  transaction(() => {
+    insertAd.run(
+      stored.id,
+      stored.brand,
+      stored.headline,
+      stored.details,
+      stored.offer,
+      stored.category,
+      stored.postedBy,
+      stored.createdAt,
+      stored.ownerId,
+      stored.manageToken
+    );
+    trimAds.run(AD_LIMITS.maxPlayerAds);
+  });
   recentPosts.set(ownerId, now);
-  return { success: true, advertisement: toPublic(stored), manageToken, advertisements: publicList(next) };
+  return { success: true, advertisement: toPublic(stored), manageToken, advertisements: publicList(loadPlayerAds()) };
 }
 
 export function removeAdvertisement(
@@ -136,15 +156,13 @@ export function removeAdvertisement(
     return { success: false, status: 404, message: 'Boulevard listings stay on the hoardings.' };
   }
   const token = String(manageToken || '').slice(0, 80);
-  const playerAds = loadPlayerAds();
-  const target = playerAds.find(ad => ad.id === id);
+  const target = loadPlayerAds().find(ad => ad.id === id);
   if (!target) {
     return { success: false, status: 404, message: 'That advertisement is already gone.' };
   }
   if (!target.manageToken || !token || !tokensMatch(target.manageToken, token)) {
     return { success: false, status: 403, message: 'Only the driver who posted this can take it down.' };
   }
-  const next = playerAds.filter(ad => ad.id !== id);
-  savePlayerAds(next);
-  return { success: true, advertisements: publicList(next) };
+  deleteAd.run(id);
+  return { success: true, advertisements: publicList(loadPlayerAds()) };
 }

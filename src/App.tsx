@@ -243,6 +243,7 @@ import {
   setPursuitSiren,
   playRewardChime,
   playMachineGunFX,
+  playPelletGunFX,
   playRocketLaunchFX,
   playExplosionFX,
   playGrenadeLaunchFX,
@@ -708,7 +709,8 @@ export default function App() {
       !!muzzle
     );
     lastLocalFxRef.current = now;
-    if (wType === 'pistol' || wType === 'rifle' || wType === 'shotgun' || wType === 'machinegun') playMachineGunFX();
+    if (wType === 'shotgun') playPelletGunFX();
+    else if (wType === 'pistol' || wType === 'rifle' || wType === 'machinegun') playMachineGunFX();
     else if (wType === 'bat' || wType === 'pipe') playCrashFX();
     else if (wType === 'kangri') playKangriFX();
     else if (wType === 'firecracker') playFirecrackerFX();
@@ -1441,7 +1443,8 @@ export default function App() {
             const held = ownerBundle?.root.userData.heldMesh as THREE.Object3D | undefined;
             if (held) held.userData.kick = 0.18;
           } else if (fired === 'pistol' || fired === 'rifle' || fired === 'shotgun' || fired === 'machinegun') {
-            playMachineGunFX();
+            if (fired === 'shotgun') playPelletGunFX();
+            else playMachineGunFX();
             fx?.spawnDischargedShot(
               fired,
               Number.isFinite(Number(msg.mx)) ? Number(msg.mx) : msg.x,

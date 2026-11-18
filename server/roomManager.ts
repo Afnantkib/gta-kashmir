@@ -1655,7 +1655,7 @@ export class RoomManager {
         break;
       }
       case 'shotgun': {
-        const pellets = [-0.22, -0.11, 0, 0.11, 0.22];
+        const pellets = [-0.06, -0.03, 0, 0.03, 0.06];
         const pelletDmg = [6, 5, 6, 5, 6];
         pellets.forEach((ang, i) => {
           this.applyHitscan(
@@ -1664,7 +1664,7 @@ export class RoomManager {
             scanX,
             scanZ,
             heading + ang,
-            WEAPON_CONFIGS.shotgun.range || 16,
+            WEAPON_CONFIGS.shotgun.range || 55,
             pelletDmg[i],
             'shotgun',
             3.8,

@@ -369,6 +369,55 @@ export function playRewardChime() {
 // DAL LAKE MAYHEM — PROCEDURAL COMBAT AUDIO ENGINE
 // ----------------------------------------------------------------------------
 
+export function playPelletGunFX() {
+  if (!AC || isMuted) return;
+  try {
+    const t = AC.currentTime;
+    const noise = AC.createBufferSource();
+    noise.buffer = getNoiseBuffer(AC);
+    const puff = AC.createBiquadFilter();
+    puff.type = 'bandpass';
+    puff.frequency.setValueAtTime(900, t);
+    puff.frequency.exponentialRampToValueAtTime(320, t + 0.12);
+    puff.Q.value = 0.6;
+    const ng = AC.createGain();
+    ng.gain.setValueAtTime(0.5, t);
+    ng.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+    noise.connect(puff);
+    puff.connect(ng);
+    ng.connect(AC.destination);
+    noise.start(t);
+    noise.stop(t + 0.17);
+
+    const body = AC.createOscillator();
+    const bg = AC.createGain();
+    body.type = 'triangle';
+    body.frequency.setValueAtTime(210, t);
+    body.frequency.exponentialRampToValueAtTime(48, t + 0.14);
+    bg.gain.setValueAtTime(0.36, t);
+    bg.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+    body.connect(bg);
+    bg.connect(AC.destination);
+    body.start(t);
+    body.stop(t + 0.16);
+
+    for (let i = 0; i < 6; i++) {
+      const when = t + 0.014 + i * 0.012;
+      const tick = AC.createOscillator();
+      const tg = AC.createGain();
+      tick.type = 'sine';
+      tick.frequency.setValueAtTime(1480 - i * 120, when);
+      tick.frequency.exponentialRampToValueAtTime(520, when + 0.04);
+      tg.gain.setValueAtTime(0.09, when);
+      tg.gain.exponentialRampToValueAtTime(0.001, when + 0.045);
+      tick.connect(tg);
+      tg.connect(AC.destination);
+      tick.start(when);
+      tick.stop(when + 0.05);
+    }
+  } catch {}
+}
+
 export function playMachineGunFX() {
   if (!AC || isMuted) return;
   try {

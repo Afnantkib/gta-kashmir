@@ -62,7 +62,7 @@ export function createWorldPickupMesh(type: WeaponType): THREE.Group {
     bat: 'WOODEN BAT',
     pipe: 'METAL PIPE',
     pistol: 'PISTOL',
-    shotgun: 'SHOTGUN',
+    shotgun: 'PELLET GUN',
     rifle: 'RIFLE',
     kangri: 'KANGIR',
   };
@@ -150,20 +150,21 @@ function createPistol(): THREE.Group {
 
 function createShotgun(): THREE.Group {
   const g = new THREE.Group();
-  const iron = mat(0x2a2e32, { roughness: 0.32, metalness: 0.84 });
-  const wood = mat(0x5a3418, { roughness: 0.82 });
-  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, 0.85, 8), iron);
+  const iron = mat(0x3f4a43, { roughness: 0.38, metalness: 0.55 });
+  const wood = mat(0x6b4423, { roughness: 0.82 });
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.024, 0.92, 8), iron);
   barrel.rotation.x = Math.PI / 2;
-  barrel.position.set(0, 0.24, 0.22);
-  const barrel2 = barrel.clone();
-  barrel2.position.y = 0.175;
-  const receiver = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.1, 0.28), iron);
-  receiver.position.set(0, 0.2, -0.12);
-  const pump = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, 0.22), wood);
-  pump.position.set(0, 0.16, 0.08);
-  const stock = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.12, 0.34), wood);
-  stock.position.set(0, 0.14, -0.38);
-  g.add(barrel, barrel2, receiver, pump, stock);
+  barrel.position.set(0, 0.22, 0.28);
+  const muzzle = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.026, 0.08, 8), iron);
+  muzzle.rotation.x = Math.PI / 2;
+  muzzle.position.set(0, 0.22, 0.74);
+  const receiver = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.08, 0.26), iron);
+  receiver.position.set(0, 0.2, -0.08);
+  const forestock = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.05, 0.28), wood);
+  forestock.position.set(0, 0.16, 0.16);
+  const stock = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.1, 0.36), wood);
+  stock.position.set(0, 0.15, -0.36);
+  g.add(barrel, muzzle, receiver, forestock, stock);
   return g;
 }
 

@@ -403,9 +403,9 @@ export const WEAPON_CONFIGS: Record<WeaponType, WeaponDefinition> = {
   },
   shotgun: {
     id: 'shotgun',
-    name: 'Sawed Off Shotgun',
-    categoryName: 'Close Range',
-    description: 'Devastating spread at bumper distance, falloff beyond 12m.',
+    name: 'Pellet Gun',
+    categoryName: 'Long Range',
+    description: 'A spray of pellets that carries down the boulevard, out to rifle distance.',
     icon: '💥',
     damage: 28,
     splashDamage: 8,
@@ -415,7 +415,7 @@ export const WEAPON_CONFIGS: Record<WeaponType, WeaponDefinition> = {
     ammo: 7,
     dropProbability: 14,
     kind: 'projectile',
-    range: 16,
+    range: 55,
   },
   rifle: {
     id: 'rifle',

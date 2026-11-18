@@ -296,11 +296,16 @@ export function buildBattleArena(scene: THREE.Scene): ArenaManager {
       }
 
       case 'shotgun': {
-        const pellet = new THREE.Mesh(
-          new THREE.SphereGeometry(0.09, 6, 6),
-          new THREE.MeshBasicMaterial({ color: 0xfb923c })
+        const core = new THREE.Mesh(
+          new THREE.SphereGeometry(0.06, 6, 6),
+          new THREE.MeshBasicMaterial({ color: 0xfffbeb })
         );
-        pg.add(pellet);
+        const tail = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.015, 0.045, 0.42, 5).rotateX(Math.PI / 2),
+          new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.8 })
+        );
+        tail.position.z = -0.26;
+        pg.add(core, tail);
         break;
       }
 
@@ -722,6 +727,46 @@ export function buildBattleArena(scene: THREE.Scene): ArenaManager {
     });
   }
 
+  function spawnPellet(x: number, z: number, heading: number, lift: number) {
+    const g = new THREE.Group();
+    const fx = Math.sin(heading);
+    const fz = Math.cos(heading);
+    g.position.set(x, 1.05, z);
+    g.rotation.y = heading;
+    scene.add(g);
+    const body = new THREE.Mesh(
+      new THREE.SphereGeometry(0.05, 6, 5),
+      new THREE.MeshBasicMaterial({ color: 0xf8fafc })
+    );
+    const tail = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.012, 0.03, 0.32, 5).rotateX(Math.PI / 2),
+      new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+    );
+    tail.position.z = -0.18;
+    g.add(body, tail);
+    const speed = 100;
+    let age = 0;
+    activeEffects.push({
+      group: g,
+      update: dt => {
+        age += dt;
+        g.position.x += fx * speed * dt;
+        g.position.z += fz * speed * dt;
+        g.position.y += lift * dt;
+        if (age < 0.55) return false;
+        scene.remove(g);
+        g.traverse(obj => {
+          const mesh = obj as THREE.Mesh;
+          mesh.geometry?.dispose();
+          const material = mesh.material as THREE.Material | THREE.Material[] | undefined;
+          if (Array.isArray(material)) material.forEach(item => item.dispose());
+          else material?.dispose();
+        });
+        return true;
+      },
+    });
+  }
+
   function spawnDischargedShot(weaponType: WeaponType, x: number, z: number, heading: number, fromMuzzle = false) {
     const fx = Math.sin(heading);
     const fz = Math.cos(heading);
@@ -743,8 +788,8 @@ export function buildBattleArena(scene: THREE.Scene): ArenaManager {
         break;
       case 'shotgun':
         triggerMuzzleFlash(muzzleX, muzzleZ, heading, weaponType);
-        [-0.22, -0.11, 0, 0.11, 0.22].forEach(ang => {
-          spawnFlyingBolt(muzzleX, muzzleZ, heading + ang, 70, 0.38, 0xfb923c, 0.08, 0.7);
+        [-0.1, -0.05, 0, 0.05, 0.1].forEach(ang => {
+          [-2.2, 0, 2.2].forEach(lift => spawnPellet(muzzleX, muzzleZ, heading + ang, lift));
         });
         break;
       case 'bat':
